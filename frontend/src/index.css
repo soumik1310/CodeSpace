@@ -1,8 +1,8 @@
 @import "tailwindcss";
 
 /* ───────────────────────────────────────────────
-   CodeSpace theme — burgundy + cream (matches the landing page).
-   Light is the default; dark systems get a dark burgundy variant.
+   CodeSpace theme — yellow + cream (light) and yellow + ink (dark).
+   The sun/moon toggle sets data-theme on <html>; with no saved choice the OS setting is used.
    daisyUI reads these tokens, so every page (cards, inputs, tabs,
    badges, menus…) picks them up without touching its markup.
    ─────────────────────────────────────────────── */
@@ -16,19 +16,19 @@
   prefersdark: false;
   color-scheme: light;
 
-  --color-base-100: #fffaf7;
-  --color-base-200: #fcf3ee;
-  --color-base-300: #eadfdb;
-  --color-base-content: #1e1a1c;
+  --color-base-100: #fbf7ee;
+  --color-base-200: #f4eedf;
+  --color-base-300: #e6dcc3;
+  --color-base-content: #1c1a14;
 
-  --color-primary: #7a0626;
-  --color-primary-content: #ffffff;
-  --color-secondary: #d9a2a8;
-  --color-secondary-content: #1e1a1c;
-  --color-accent: #a3314d;
+  --color-primary: #ffcb2b;
+  --color-primary-content: #1c1a14;
+  --color-secondary: #f0dfa8;
+  --color-secondary-content: #1c1a14;
+  --color-accent: #9a7000;
   --color-accent-content: #ffffff;
-  --color-neutral: #1e1a1c;
-  --color-neutral-content: #f6ecea;
+  --color-neutral: #1c1a14;
+  --color-neutral-content: #fbf7ee;
 
   --color-info: #0369a1;
   --color-info-content: #ffffff;
@@ -39,7 +39,7 @@
   --color-error: #b4232f;
   --color-error-content: #ffffff;
 
-  --radius-selector: 0.5rem;
+  --radius-selector: 999px;
   --radius-field: 0.75rem;
   --radius-box: 1rem;
   --border: 1px;
@@ -53,19 +53,19 @@
   prefersdark: true;
   color-scheme: dark;
 
-  --color-base-100: #241a1d;
-  --color-base-200: #1a1214;
-  --color-base-300: #3a2b2f;
-  --color-base-content: #f6ecea;
+  --color-base-100: #1a1710;
+  --color-base-200: #12100b;
+  --color-base-300: #2b2619;
+  --color-base-content: #f6f0e0;
 
-  --color-primary: #b0294d;
-  --color-primary-content: #ffffff;
-  --color-secondary: #7d3a48;
-  --color-secondary-content: #f6ecea;
-  --color-accent: #e08a9b;
+  --color-primary: #ffcb2b;
+  --color-primary-content: #1c1a14;
+  --color-secondary: #4a3f17;
+  --color-secondary-content: #f6f0e0;
+  --color-accent: #ffd95e;
   --color-accent-content: #1e1a1c;
-  --color-neutral: #3a2b2f;
-  --color-neutral-content: #f6ecea;
+  --color-neutral: #2b2619;
+  --color-neutral-content: #f6f0e0;
 
   --color-info: #7dd3fc;
   --color-info-content: #000000;
@@ -73,10 +73,10 @@
   --color-success-content: #000000;
   --color-warning: #fbbf24;
   --color-warning-content: #000000;
-  --color-error: #ff8a93;
+  --color-error: #ff8a80;
   --color-error-content: #000000;
 
-  --radius-selector: 0.5rem;
+  --radius-selector: 999px;
   --radius-field: 0.75rem;
   --radius-box: 1rem;
   --border: 1px;
@@ -96,19 +96,15 @@
 }
 
 html {
-  background: var(--color-base-200);
+  background: var(--color-base-100);
 }
 
 body {
   min-height: 100vh;
-  background-color: var(--color-base-200);
-  background-image:
-    radial-gradient(ellipse 70% 45% at 0% 0%, color-mix(in srgb, var(--color-primary) 10%, transparent), transparent 70%),
-    radial-gradient(ellipse 60% 40% at 100% 100%, color-mix(in srgb, var(--color-primary) 8%, transparent), transparent 70%);
-  background-attachment: fixed;
+  background-color: var(--color-base-100);
   color: var(--color-base-content);
   -webkit-font-smoothing: antialiased;
-  font-family: "Space Grotesk", ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+  font-family: "Inter", ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
 }
 
 /* pages that set bg-base-200 as a full-screen wrapper should show the gradient */
@@ -118,7 +114,7 @@ body {
 
 ::selection {
   background: var(--color-primary);
-  color: #fff;
+  color: #1c1a14;
 }
 
 /* slim scrollbars */
@@ -132,7 +128,7 @@ body {
   background-color: var(--color-base-100);
   background-image: none;
   border: 1px solid var(--color-base-300);
-  box-shadow: 0 10px 30px color-mix(in srgb, var(--color-primary) 7%, transparent);
+  box-shadow: 0 10px 30px rgb(80 55 0 / 0.07);
 }
 
 .navbar {
@@ -145,7 +141,7 @@ body {
 .dropdown-content {
   background-color: var(--color-base-100);
   border: 1px solid var(--color-base-300);
-  box-shadow: 0 16px 40px color-mix(in srgb, var(--color-primary) 12%, transparent);
+  box-shadow: 0 16px 40px rgb(80 55 0 / 0.16);
 }
 
 .tabs.tabs-bordered {
@@ -158,6 +154,6 @@ body {
 .select:focus-within,
 .textarea:focus {
   outline: none;
-  border-color: var(--color-primary);
-  box-shadow: 0 0 0 3px color-mix(in srgb, var(--color-primary) 18%, transparent);
+  border-color: var(--color-base-content);
+  box-shadow: 0 0 0 3px color-mix(in srgb, var(--color-primary) 55%, transparent);
 }

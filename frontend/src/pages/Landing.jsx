@@ -3,8 +3,9 @@ import { useForm } from 'react-hook-form';
 import { zodResolver } from '@hookform/resolvers/zod';
 import { z } from 'zod';
 import { useDispatch } from 'react-redux';
-import { ArrowRight, Eye, EyeOff, Lock, Mail, User } from 'lucide-react';
+import { ArrowRight, Code2, Eye, EyeOff, Lock, Mail, Menu, Play, User, X } from 'lucide-react';
 import { loginUser, registerUser } from '../authSlice';
+import ThemeToggle from '../components/ThemeToggle';
 import '../landing.css';
 
 /* Field names (emailId, password, firstName) match what the backend expects. */
@@ -31,6 +32,21 @@ const signupSchema = z.object({
 });
 
 const PATHS = { login: '/login', reg: '/signup' };
+
+const NAV = [
+  { label: 'Home', id: 'top' },
+  { label: 'Explore', id: 'explore' },
+  { label: 'Problems', id: 'problems' },
+  { label: 'Learn', id: 'learn' },
+  { label: 'About', id: 'about' },
+];
+
+const FEATURES = [
+  { title: 'Practice mode', body: 'Pick a problem, write your solution and run it against the test cases before you submit.' },
+  { title: 'Compiler mode', body: 'Just want to try something? Run code in any supported language without a problem attached.' },
+  { title: 'Code together', body: 'Start a room from a problem and share the invite link so everyone edits the same code.' },
+  { title: 'Get unstuck', body: 'Ask the built-in AI chat about the problem you have open, or watch the video editorial.' },
+];
 
 function PasswordField({ id, placeholder, autoComplete, error, registerProps }) {
   const [show, setShow] = useState(false);
@@ -148,54 +164,106 @@ function Landing({ initialTab = 'login', initialView = 'auth' }) {
     try { window.history.replaceState(window.history.state, '', '/'); } catch { /* ignore */ }
   };
 
+  // top navigation
+  const [active, setActive] = useState('Home');
+  const [menuOpen, setMenuOpen] = useState(false);
+
+  const scrollToId = (id) => document.getElementById(id)?.scrollIntoView({ behavior: 'smooth', block: 'start' });
+
+  const goNav = (item) => {
+    setMenuOpen(false);
+    setActive(item.label);
+    if (item.id === 'top') { backToHero(); window.scrollTo({ top: 0, behavior: 'smooth' }); }
+    else if (item.id === 'problems') openAuth('login'); // problems need an account
+    else scrollToId(item.id);
+  };
+
+  // demo card <- login/register card
+  const watchDemo = () => {
+    backToHero();
+    stageRef.current?.scrollIntoView({ behavior: 'smooth', block: 'center' });
+  };
+
   const loginPanel = tab === 'login' ? 'cs-panel' : 'cs-panel off left';
   const regPanel = tab === 'reg' ? 'cs-panel' : 'cs-panel off right';
 
+  const navItems = NAV.map((item) => (
+    <button
+      key={item.label}
+      type="button"
+      className="cs-nav-link"
+      aria-current={active === item.label ? 'page' : undefined}
+      onClick={() => goNav(item)}
+    >
+      {item.label}
+    </button>
+  ));
+
   return (
     <div className="cs-landing">
-      <div className="cs-blob cs-b1" aria-hidden="true" />
-      <div className="cs-blob cs-b2" aria-hidden="true" />
-
-      <div className="cs-wrap">
-        <header className="cs-header">
-          <button type="button" className="cs-logo" onClick={backToHero} aria-label="CodeSpace home">
-            Code<span>Space</span>
+      <header className="cs-header">
+        <div className="cs-bar">
+          <button type="button" className="cs-logo" onClick={() => goNav(NAV[0])} aria-label="CodeSpace home">
+            <Code2 size={22} strokeWidth={1.75} aria-hidden="true" />
+            <span>Code<span className="cs-logo-acc">Space</span></span>
           </button>
-          <div className="cs-top">
-            <span>{tab === 'login' ? 'New here?' : 'Have an account?'}</span>
+
+          <nav className="cs-nav" aria-label="Main">{navItems}</nav>
+
+          <div className="cs-bar-right">
+            <ThemeToggle className="cs-icon-btn" />
+            <span className="cs-sep" aria-hidden="true" />
             <button
               type="button"
-              className="cs-linkbtn"
-              onClick={() => (view === 'hero' ? openAuth('reg') : go(tab === 'login' ? 'reg' : 'login'))}
+              className="cs-pill"
+              onClick={() => (view === 'hero' ? openAuth('login') : go(tab === 'login' ? 'reg' : 'login'))}
             >
-              {tab === 'login' ? 'Create an account' : 'Login'}
-              <ArrowRight size={16} strokeWidth={2} aria-hidden="true" />
+              {view === 'auth' && tab === 'login' ? 'Register' : 'Sign in'}
+            </button>
+            <button
+              type="button"
+              className="cs-icon-btn cs-menu-btn"
+              onClick={() => setMenuOpen((v) => !v)}
+              aria-label={menuOpen ? 'Close menu' : 'Open menu'}
+              aria-expanded={menuOpen}
+            >
+              {menuOpen ? <X size={18} /> : <Menu size={18} />}
             </button>
           </div>
-        </header>
+        </div>
+        {menuOpen && <nav className="cs-bar cs-nav-m" aria-label="Main">{navItems}</nav>}
+      </header>
 
-        <main className="cs-main">
-          <section>
-            <h1 className="cs-h1">Your Coding Journey <em>Starts Here.</em></h1>
-            <p className="cs-tag">
-              Sharpen your skills...<br />write your <b>next chapter.</b>
-            </p>
-            <button type="button" className="cs-btn" onClick={() => openAuth('login')}>
-              Start Exploring <ArrowRight size={16} strokeWidth={2} aria-hidden="true" />
-            </button>
-          </section>
+      <section className="cs-hero">
+        <div className="cs-wrap">
+          <main className="cs-main">
+            <section>
+              <h1 className="cs-h1">
+                Your Coding Journey<br />
+                <span className="cs-gold">Starts</span> Here.
+              </h1>
+              <p className="cs-tag">Sharpen your skills, solve real problems, and build something amazing.</p>
+              <div className="cs-cta">
+                <button type="button" className="cs-btn" onClick={() => openAuth('login')}>
+                  Start exploring <ArrowRight size={16} strokeWidth={2} aria-hidden="true" />
+                </button>
+                <button type="button" className="cs-btn cs-btn-outline" onClick={watchDemo}>
+                  <Play size={14} fill="currentColor" aria-hidden="true" /> Watch demo
+                </button>
+              </div>
+            </section>
 
-          <div className="cs-stage" ref={stageRef}>
-          <section className={`cs-demo${view === 'hero' ? '' : ' off'}`} aria-label="Product preview" aria-hidden={view !== 'hero'}>
-            <div className="cs-demo-bar" aria-hidden="true"><i /><i /><i /></div>
-            <img src="/demo.gif" width="720" height="450" alt="CodeSpace demo: solving a problem in practice mode, then switching to compiler mode and running code" />
-            <div className="cs-demo-cap">
-              <span><b>Practice mode</b> for problems with tests</span>
-              <span><b>Compiler mode</b> to just run code</span>
-            </div>
-          </section>
+            <div className="cs-stage" ref={stageRef}>
+              <section className={`cs-demo${view === 'hero' ? '' : ' off'}`} aria-label="Product preview" aria-hidden={view !== 'hero'}>
+                <div className="cs-demo-bar" aria-hidden="true"><i /><i /><i /></div>
+                <img src="/demo.gif" width="720" height="450" alt="CodeSpace demo: solving a problem in practice mode, then switching to compiler mode and running code" />
+                <div className="cs-demo-cap">
+                  <span><b>Practice mode</b> for problems with tests</span>
+                  <span><b>Compiler mode</b> to just run code</span>
+                </div>
+              </section>
 
-          <section className={`cs-card${view === 'auth' ? '' : ' off'}`} aria-label="Account" aria-hidden={view !== 'auth'}>
+              <section className={`cs-card${view === 'auth' ? '' : ' off'}`} aria-label="Account" aria-hidden={view !== 'auth'}>
             <div className="cs-tabs" role="tablist">
               <button
                 type="button" role="tab" id="cs-t-login" className="cs-tab"
@@ -278,9 +346,45 @@ function Landing({ initialTab = 'login', initialView = 'auth' }) {
               </form>
             </div>
           </section>
+            </div>
+          </main>
+        </div>
+      </section>
+
+      <section id="explore" className="cs-sec">
+        <div className="cs-sec-in">
+          <h2 className="cs-sec-h">What you can do here</h2>
+          <div className="cs-feats">
+            {FEATURES.map((f) => (
+              <div key={f.title}>
+                <h3>{f.title}</h3>
+                <p>{f.body}</p>
+              </div>
+            ))}
           </div>
-        </main>
-      </div>
+        </div>
+      </section>
+
+      <section id="learn" className="cs-sec cs-sec-alt">
+        <div className="cs-sec-in">
+          <h2 className="cs-sec-h">Learn by solving</h2>
+          <p className="cs-sec-p">
+            Start with an easy problem, write a solution and run it. When a problem has a video
+            editorial, watch it after your attempt to compare approaches, then move on to medium and hard.
+          </p>
+          <button type="button" className="cs-btn cs-btn-outline" onClick={() => openAuth('login')}>Browse problems</button>
+        </div>
+      </section>
+
+      <section id="about" className="cs-sec">
+        <div className="cs-sec-in">
+          <h2 className="cs-sec-h">About CodeSpace</h2>
+          <p className="cs-sec-p">
+            CodeSpace is a place to practice coding problems, with an editor, test runner,
+            live rooms and AI help in one tab.
+          </p>
+        </div>
+      </section>
     </div>
   );
 }

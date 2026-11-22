@@ -6,6 +6,7 @@ import axiosClient from "../utils/axiosClient"
 import SubmissionHistory from "../components/SubmissionHistory"
 import ChatAi from '../components/ChatAi';
 import Editorial from '../components/Editorial';
+import useTheme from '../hooks/useTheme';
 
 const langMap = {
         cpp: 'C++',
@@ -24,16 +25,7 @@ const ProblemPage = () => {
   const [activeLeftTab, setActiveLeftTab] = useState('description');
   const [activeRightTab, setActiveRightTab] = useState('code');
   const editorRef = useRef(null);
-  // follow the OS light/dark setting (same as the app theme) for the code editor
-  const [isDark, setIsDark] = useState(
-    () => window.matchMedia('(prefers-color-scheme: dark)').matches
-  );
-  useEffect(() => {
-    const mq = window.matchMedia('(prefers-color-scheme: dark)');
-    const onChange = (e) => setIsDark(e.matches);
-    mq.addEventListener('change', onChange);
-    return () => mq.removeEventListener('change', onChange);
-  }, []);
+  const { isDark } = useTheme();
   let {problemId}  = useParams();
 
   
@@ -203,7 +195,7 @@ const ProblemPage = () => {
               {activeLeftTab === 'description' && (
                 <div>
                   <div className="flex items-center gap-4 mb-6">
-                    <h1 className="text-2xl font-bold">{problem.title}</h1>
+                    <h1 className="text-xl font-semibold">{problem.title}</h1>
                     <div className={`badge badge-outline ${getDifficultyColor(problem.difficulty)}`}>
                       {problem.difficulty.charAt(0).toUpperCase() + problem.difficulty.slice(1)}
                     </div>
@@ -343,11 +335,11 @@ const ProblemPage = () => {
                       inherit: true,
                       rules: [],
                       colors: {
-                        'editor.background': '#fffaf7',
-                        'editorGutter.background': '#fffaf7',
-                        'editor.lineHighlightBackground': '#7a06260d',
-                        'editorLineNumber.foreground': '#a99da0',
-                        'editorLineNumber.activeForeground': '#7a0626',
+                        'editor.background': '#fbf7ee',
+                        'editorGutter.background': '#fbf7ee',
+                        'editor.lineHighlightBackground': '#ffcb2b26',
+                        'editorLineNumber.foreground': '#a79d82',
+                        'editorLineNumber.activeForeground': '#1c1a14',
                       },
                     });
                     monaco.editor.defineTheme('codespace-dark', {
@@ -355,11 +347,11 @@ const ProblemPage = () => {
                       inherit: true,
                       rules: [],
                       colors: {
-                        'editor.background': '#1a1214',
-                        'editorGutter.background': '#1a1214',
-                        'editor.lineHighlightBackground': '#ffffff0d',
-                        'editorLineNumber.foreground': '#6f6a6c',
-                        'editorLineNumber.activeForeground': '#f6ecea',
+                        'editor.background': '#12100b',
+                        'editorGutter.background': '#12100b',
+                        'editor.lineHighlightBackground': '#ffcb2b14',
+                        'editorLineNumber.foreground': '#6b6450',
+                        'editorLineNumber.activeForeground': '#f6f0e0',
                       },
                     });
                   }}

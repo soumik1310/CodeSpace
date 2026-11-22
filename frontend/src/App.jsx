@@ -6,6 +6,7 @@ import { checkAuth } from "./authSlice";
 import { useEffect, useState } from "react";
 import AdminPanel from "./components/AdminPanel";
 import ProblemPage from "./pages/ProblemPage"
+import Compiler from "./pages/Compiler";
 import Admin from "./pages/Admin";
 import AdminVideo from "./components/AdminVideo"
 import AdminDelete from "./components/AdminDelete"
@@ -36,6 +37,7 @@ function App(){
       <Route path="/" element={isAuthenticated ?<Homepage></Homepage>:<Landing initialTab="login" initialView="hero" />}></Route>
       <Route path="/login" element={isAuthenticated?<Navigate to="/" />:<Landing initialTab="login" initialView="auth" />}></Route>
       <Route path="/signup" element={isAuthenticated?<Navigate to="/" />:<Landing initialTab="register" initialView="auth" />}></Route>
+      <Route path="/compiler" element={isAuthenticated ? <Compiler /> : <Navigate to="/login" />} />
       <Route path="/admin" element={isAuthenticated && user?.role === 'admin' ? <Admin /> : <Navigate to="/" />} />
       <Route path="/admin/create" element={isAuthenticated && user?.role === 'admin' ? <AdminPanel /> : <Navigate to="/" />} />
       <Route path="/admin/delete" element={isAuthenticated && user?.role === 'admin' ? <AdminDelete /> : <Navigate to="/" />} />

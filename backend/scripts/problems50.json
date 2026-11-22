@@ -1,0 +1,2952 @@
+[
+  {
+    "title": "Find The Missing Number",
+    "description": "The numbers 1 to n were written down in some order, but one number was lost. Find the lost number.\n\nInput format:\nLine 1: integer n.\nLine 2: the n-1 remaining distinct numbers.\n\nOutput format:\nOne integer, the missing number.\n\nConstraints:\n2 <= n <= 100000.",
+    "difficulty": "easy",
+    "tags": "array",
+    "visibleTestCases": [
+      {
+        "input": "5\n1 2 4 5",
+        "output": "3",
+        "explanation": "The full sum 1..n minus the sum of what is present is the missing value. For this input the answer is 3."
+      },
+      {
+        "input": "2\n2",
+        "output": "1",
+        "explanation": "The full sum 1..n minus the sum of what is present is the missing value. For this input the answer is 1."
+      }
+    ],
+    "hiddenTestCases": [
+      {
+        "input": "2\n1",
+        "output": "2"
+      },
+      {
+        "input": "3\n1 3",
+        "output": "2"
+      },
+      {
+        "input": "5\n4 5 3 1",
+        "output": "2"
+      },
+      {
+        "input": "8\n5 7 1 6 4 3 8",
+        "output": "2"
+      },
+      {
+        "input": "14\n13 5 10 4 8 14 1 2 3 11 12 7 9",
+        "output": "6"
+      },
+      {
+        "input": "30\n18 9 19 1 4 12 15 24 29 21 30 14 20 2 22 16 13 3 17 8 6 26 10 5 25 23 28 27 7",
+        "output": "11"
+      },
+      {
+        "input": "70\n40 18 59 30 42 64 5 19 44 20 12 25 56 50 21 22 16 31 23 39 8 14 66 52 36 9 34 15 35 43 4 24 46 13 62 69 63 54 60 38 53 45 51 28 65 41 32 58 26 68 57 27 67 70 48 33 47 55 10 6 49 1 37 2 3 11 29 7 17",
+        "output": "61"
+      },
+      {
+        "input": "5\n1 2 4 3",
+        "output": "5"
+      }
+    ],
+    "startCode": [],
+    "referenceSolution": [
+      {
+        "language": "JavaScript",
+        "completeCode": "const nums = (s) => s.trim().split(/\\s+/).filter(Boolean).map(Number);\nconst lines = require('fs').readFileSync(0, 'utf8').split('\\n');\nconst solve = (L) => { const n = nums(L[0])[0]; const a = nums(L[1] || ''); return (n * (n + 1)) / 2 - a.reduce((x, y) => x + y, 0); };\nconsole.log(solve(lines));\n"
+      }
+    ]
+  },
+  {
+    "title": "Second Largest Distinct",
+    "description": "Find the second largest distinct value in a list. If there is no such value, print -1.\n\nInput format:\nLine 1: integer n.\nLine 2: n integers.\n\nOutput format:\nOne integer.\n\nConstraints:\n1 <= n <= 100000, |value| <= 1000000.",
+    "difficulty": "easy",
+    "tags": "array",
+    "visibleTestCases": [
+      {
+        "input": "5\n4 9 9 2 7",
+        "output": "7",
+        "explanation": "Duplicates of the maximum do not count, so after removing them 7 is the largest value left. For this input the answer is 7."
+      },
+      {
+        "input": "3\n5 5 5",
+        "output": "-1",
+        "explanation": "Duplicates of the maximum do not count, so after removing them 7 is the largest value left. For this input the answer is -1."
+      }
+    ],
+    "hiddenTestCases": [
+      {
+        "input": "1\n4",
+        "output": "-1"
+      },
+      {
+        "input": "2\n-5 -2",
+        "output": "-5"
+      },
+      {
+        "input": "3\n1 0 3",
+        "output": "1"
+      },
+      {
+        "input": "5\n3 3 3 -5 -1",
+        "output": "-1"
+      },
+      {
+        "input": "8\n-2 3 3 5 2 5 -1 1",
+        "output": "3"
+      },
+      {
+        "input": "14\n-2 4 2 2 2 2 5 0 4 5 -4 1 0 -1",
+        "output": "4"
+      },
+      {
+        "input": "30\n2 -4 -4 -5 -3 -2 -4 -2 -3 -1 -2 -1 0 -3 -2 4 4 -2 1 -2 3 -4 -2 2 1 5 -1 2 1 -3",
+        "output": "4"
+      },
+      {
+        "input": "70\n-5 -5 1 -2 -3 -3 1 1 4 -1 2 -2 -3 0 -2 5 -3 2 -5 -1 0 -2 -2 -5 1 -2 1 2 5 0 1 -1 2 5 -4 2 -2 4 -2 -5 -2 3 1 5 1 -4 -2 2 -5 5 1 -2 -5 1 5 1 0 1 -1 1 5 4 -4 2 -4 2 -1 5 0 2",
+        "output": "4"
+      }
+    ],
+    "startCode": [],
+    "referenceSolution": [
+      {
+        "language": "JavaScript",
+        "completeCode": "const nums = (s) => s.trim().split(/\\s+/).filter(Boolean).map(Number);\nconst lines = require('fs').readFileSync(0, 'utf8').split('\\n');\nconst solve = (L) => { const a = [...new Set(nums(L[1]))].sort((x, y) => y - x); return a.length > 1 ? a[1] : -1; };\nconsole.log(solve(lines));\n"
+      }
+    ]
+  },
+  {
+    "title": "Rotate Array Right",
+    "description": "Rotate a list to the right by k positions. Each rotation moves the last element to the front.\n\nInput format:\nLine 1: two integers n and k.\nLine 2: n integers.\n\nOutput format:\nThe rotated list, separated by single spaces.\n\nConstraints:\n1 <= n <= 100000, 0 <= k <= 1000000000.",
+    "difficulty": "easy",
+    "tags": "array",
+    "visibleTestCases": [
+      {
+        "input": "5 2\n1 2 3 4 5",
+        "output": "4 5 1 2 3",
+        "explanation": "Only k mod n rotations matter, so the last k mod n items move to the front. For this input the answer is 4 5 1 2 3."
+      },
+      {
+        "input": "3 7\n1 2 3",
+        "output": "3 1 2",
+        "explanation": "Only k mod n rotations matter, so the last k mod n items move to the front. For this input the answer is 3 1 2."
+      }
+    ],
+    "hiddenTestCases": [
+      {
+        "input": "1 3\n-30",
+        "output": "-30"
+      },
+      {
+        "input": "2 6\n48 47",
+        "output": "48 47"
+      },
+      {
+        "input": "3 5\n37 31 8",
+        "output": "31 8 37"
+      },
+      {
+        "input": "5 724328859\n25 12 32 -30 -25",
+        "output": "12 32 -30 -25 25"
+      },
+      {
+        "input": "8 4\n-38 28 38 12 -21 31 39 -46",
+        "output": "-21 31 39 -46 -38 28 38 12"
+      },
+      {
+        "input": "14 90487179\n32 -27 -49 17 46 -5 -4 44 -42 -46 39 46 -32 35",
+        "output": "-27 -49 17 46 -5 -4 44 -42 -46 39 46 -32 35 32"
+      },
+      {
+        "input": "30 464758019\n-49 -34 -4 41 -17 32 -1 -26 3 21 -19 -39 -23 -22 34 20 12 -23 13 1 1 49 -5 -33 -14 -9 27 37 20 25",
+        "output": "-34 -4 41 -17 32 -1 -26 3 21 -19 -39 -23 -22 34 20 12 -23 13 1 1 49 -5 -33 -14 -9 27 37 20 25 -49"
+      },
+      {
+        "input": "70 597865230\n2 -26 8 -27 38 -46 -42 42 29 6 -14 8 24 -48 -5 7 -39 8 28 24 -41 -2 20 30 25 32 10 -2 7 38 -38 -33 27 26 15 7 33 30 -7 -42 -23 -27 8 -1 -36 -45 -23 -4 25 46 -15 -32 11 23 27 -3 16 36 1 29 12 12 -14 15 4 -48 -38 2 22 -36",
+        "output": "-14 8 24 -48 -5 7 -39 8 28 24 -41 -2 20 30 25 32 10 -2 7 38 -38 -33 27 26 15 7 33 30 -7 -42 -23 -27 8 -1 -36 -45 -23 -4 25 46 -15 -32 11 23 27 -3 16 36 1 29 12 12 -14 15 4 -48 -38 2 22 -36 2 -26 8 -27 38 -46 -42 42 29 6"
+      }
+    ],
+    "startCode": [],
+    "referenceSolution": [
+      {
+        "language": "JavaScript",
+        "completeCode": "const nums = (s) => s.trim().split(/\\s+/).filter(Boolean).map(Number);\nconst lines = require('fs').readFileSync(0, 'utf8').split('\\n');\nconst solve = (L) => { const [n, k0] = nums(L[0]); const a = nums(L[1]); const k = k0 % n; return a.slice(n - k).concat(a.slice(0, n - k)).join(' '); };\nconsole.log(solve(lines));\n"
+      }
+    ]
+  },
+  {
+    "title": "Move Zeros To End",
+    "description": "Move every zero to the end of the list while keeping the order of the non-zero values unchanged.\n\nInput format:\nLine 1: integer n.\nLine 2: n integers.\n\nOutput format:\nThe rearranged list, separated by single spaces.\n\nConstraints:\n1 <= n <= 100000.",
+    "difficulty": "easy",
+    "tags": "array",
+    "visibleTestCases": [
+      {
+        "input": "6\n0 1 0 3 12 0",
+        "output": "1 3 12 0 0 0",
+        "explanation": "Non-zero values keep their relative order and the zeros are appended after them. For this input the answer is 1 3 12 0 0 0."
+      },
+      {
+        "input": "3\n1 2 3",
+        "output": "1 2 3",
+        "explanation": "Non-zero values keep their relative order and the zeros are appended after them. For this input the answer is 1 2 3."
+      }
+    ],
+    "hiddenTestCases": [
+      {
+        "input": "1\n0",
+        "output": "0"
+      },
+      {
+        "input": "2\n1 3",
+        "output": "1 3"
+      },
+      {
+        "input": "3\n2 3 0",
+        "output": "2 3 0"
+      },
+      {
+        "input": "5\n0 3 2 2 2",
+        "output": "3 2 2 2 0"
+      },
+      {
+        "input": "8\n0 3 0 0 1 0 3 0",
+        "output": "3 1 3 0 0 0 0 0"
+      },
+      {
+        "input": "14\n2 3 3 1 1 1 3 0 0 1 0 2 2 3",
+        "output": "2 3 3 1 1 1 3 1 2 2 3 0 0 0"
+      },
+      {
+        "input": "30\n3 2 1 2 2 3 2 3 1 3 2 0 2 0 1 0 1 0 0 0 2 1 3 2 1 1 0 2 3 0",
+        "output": "3 2 1 2 2 3 2 3 1 3 2 2 1 1 2 1 3 2 1 1 2 3 0 0 0 0 0 0 0 0"
+      },
+      {
+        "input": "70\n2 3 2 0 0 2 0 2 1 0 2 3 3 2 2 2 0 2 0 3 1 3 1 3 0 1 0 0 3 0 0 2 1 2 3 2 2 3 3 3 2 1 1 0 3 0 1 2 2 3 1 3 3 0 0 3 0 2 2 1 0 2 1 2 1 3 0 3 2 0",
+        "output": "2 3 2 2 2 1 2 3 3 2 2 2 2 3 1 3 1 3 1 3 2 1 2 3 2 2 3 3 3 2 1 1 3 1 2 2 3 1 3 3 3 2 2 1 2 1 2 1 3 3 2 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0"
+      }
+    ],
+    "startCode": [],
+    "referenceSolution": [
+      {
+        "language": "JavaScript",
+        "completeCode": "const nums = (s) => s.trim().split(/\\s+/).filter(Boolean).map(Number);\nconst lines = require('fs').readFileSync(0, 'utf8').split('\\n');\nconst solve = (L) => { const a = nums(L[1]); return a.filter((x) => x !== 0).concat(a.filter((x) => x === 0)).join(' '); };\nconsole.log(solve(lines));\n"
+      }
+    ]
+  },
+  {
+    "title": "Product Of The Others",
+    "description": "For each position i, compute the product of all other elements in the list, modulo 1000000007. Division is not allowed.\n\nInput format:\nLine 1: integer n.\nLine 2: n positive integers.\n\nOutput format:\nn integers separated by single spaces.\n\nConstraints:\n2 <= n <= 100000, 1 <= value <= 1000000000.",
+    "difficulty": "medium",
+    "tags": "array",
+    "visibleTestCases": [
+      {
+        "input": "4\n1 2 3 4",
+        "output": "24 12 8 6",
+        "explanation": "Multiply a running prefix product by a running suffix product, taking the modulus each step. For this input the answer is 24 12 8 6."
+      },
+      {
+        "input": "3\n5 5 5",
+        "output": "25 25 25",
+        "explanation": "Multiply a running prefix product by a running suffix product, taking the modulus each step. For this input the answer is 25 25 25."
+      }
+    ],
+    "hiddenTestCases": [
+      {
+        "input": "2\n2 9",
+        "output": "9 2"
+      },
+      {
+        "input": "2\n5 8",
+        "output": "8 5"
+      },
+      {
+        "input": "3\n1 7 3",
+        "output": "21 3 7"
+      },
+      {
+        "input": "5\n4 8 8 3 1",
+        "output": "192 96 96 256 768"
+      },
+      {
+        "input": "8\n316261781 69654094 971742784 470712560 355566258 184554664 610674376 412042755",
+        "output": "978455700 94681932 38890901 643009998 639970567 21051975 16270367 968637570"
+      },
+      {
+        "input": "14\n257552286 639341906 945788542 56395199 243330274 503778240 784212138 325564717 838674742 216537867 702292141 753665480 532038980 199755261",
+        "output": "736555376 46628878 684790823 269913803 32536969 186540078 563525535 599328234 26923207 985817737 400608425 520773957 825288355 328269767"
+      },
+      {
+        "input": "30\n949827753 886557655 456726688 755887232 302933287 91067221 620872532 552937404 64949079 293110527 913700545 9752125 417605768 223969351 303444871 513760749 732649941 168783962 907202556 436983952 299825078 6404280 899664709 398901262 823604248 505803179 675471 300185849 542450380 807738788",
+        "output": "285162724 479993159 693732532 406600102 320860032 999803553 958645192 163274055 156812286 706003111 980831365 423356090 812171162 553813157 754541602 468675300 520680872 447002044 345031371 360034422 86662843 363293219 128493191 566257414 64952438 597943058 802306071 949306023 481381234 10585164"
+      },
+      {
+        "input": "70\n532603321 289167468 192121729 58640301 803323276 198539902 193963079 971218550 189276615 523159328 414776661 816957532 808163249 645878419 598467099 549689629 798219112 779692406 224050543 759149959 119794885 252985094 428257090 410097862 525732986 25099422 763992495 808722818 719549304 489971146 723634506 723610196 422528887 436016839 956372399 108348880 837883356 983227845 548162202 91390098 363845399 608491936 728229651 532742967 761255286 708424160 975944241 445971804 571082476 855691971 340039912 463701051 954379395 749450899 351779593 85323092 237938362 208038427 543044311 120888145 137792352 372589344 516289816 115868533 891804347 116130139 672299640 810004972 798588099 183564541",
+        "output": "420032416 772127118 218896809 928337092 628574713 450967709 269278977 28824110 900943264 104348667 508050012 363120447 322021311 325524539 121007273 972405879 982769262 874167915 100355750 914075132 735564634 811005804 765101361 181503079 439948331 902208835 645486568 893078129 769386552 853444915 767348897 445689370 543440150 571359293 597949034 338663495 63047743 844066017 160635995 590581449 796745865 492317302 290194367 559057498 735085678 294475744 170870880 157084421 213342962 72497182 891351096 543003824 956013527 705639627 77701876 229322330 11689238 991327528 280738811 334316408 708511680 898095906 53699828 923495932 700462758 794049138 287919017 563219379 709828174 464012163"
+      }
+    ],
+    "startCode": [],
+    "referenceSolution": [
+      {
+        "language": "JavaScript",
+        "completeCode": "const nums = (s) => s.trim().split(/\\s+/).filter(Boolean).map(Number);\nconst lines = require('fs').readFileSync(0, 'utf8').split('\\n');\nconst solve = (L) => { const M = 1000000007n; const a = nums(L[1]).map(BigInt); const n = a.length; const pre = Array(n).fill(1n); for (let i = 1; i < n; i++) pre[i] = (pre[i - 1] * a[i - 1]) % M; let suf = 1n; const out = Array(n); for (let i = n - 1; i >= 0; i--) { out[i] = (pre[i] * suf) % M; suf = (suf * a[i]) % M; } return out.join(' '); };\nconsole.log(solve(lines));\n"
+      }
+    ]
+  },
+  {
+    "title": "Subarray Sum Equals K",
+    "description": "Count the contiguous, non-empty blocks of the list whose sum is exactly k.\n\nInput format:\nLine 1: two integers n and k.\nLine 2: n integers.\n\nOutput format:\nOne integer, the number of blocks.\n\nConstraints:\n1 <= n <= 100000, |value| <= 1000, |k| <= 1000000000.",
+    "difficulty": "medium",
+    "tags": "array",
+    "visibleTestCases": [
+      {
+        "input": "5 3\n1 1 1 2 1",
+        "output": "3",
+        "explanation": "Count pairs of equal-distance prefix sums: a block sums to k when prefix[j] - prefix[i] = k. For this input the answer is 3."
+      },
+      {
+        "input": "3 0\n1 -1 0",
+        "output": "3",
+        "explanation": "Count pairs of equal-distance prefix sums: a block sums to k when prefix[j] - prefix[i] = k. For this input the answer is 3."
+      }
+    ],
+    "hiddenTestCases": [
+      {
+        "input": "1 -3\n-3",
+        "output": "1"
+      },
+      {
+        "input": "2 1\n-2 1",
+        "output": "1"
+      },
+      {
+        "input": "3 5\n-2 3 3",
+        "output": "0"
+      },
+      {
+        "input": "5 -5\n1 0 0 2 2",
+        "output": "0"
+      },
+      {
+        "input": "8 -3\n3 1 3 -2 -2 2 1 -1",
+        "output": "0"
+      },
+      {
+        "input": "14 0\n-1 -3 2 -3 -1 -3 1 0 0 3 2 0 3 2",
+        "output": "6"
+      },
+      {
+        "input": "30 -2\n-1 1 3 -1 -2 -1 -3 -1 0 3 2 0 -1 -1 1 3 1 2 3 2 2 -3 3 0 3 0 -2 -2 -3 -3",
+        "output": "15"
+      },
+      {
+        "input": "70 1\n0 2 -1 0 2 1 3 1 1 2 0 3 0 0 3 2 3 2 1 3 -1 2 1 2 -1 2 -2 -1 0 2 3 1 3 2 -3 -3 2 3 0 -2 0 3 -1 2 0 -1 2 -3 0 0 0 1 -2 1 -1 1 2 3 1 0 3 -2 1 1 1 -2 -3 3 -2 3",
+        "output": "77"
+      }
+    ],
+    "startCode": [],
+    "referenceSolution": [
+      {
+        "language": "JavaScript",
+        "completeCode": "const nums = (s) => s.trim().split(/\\s+/).filter(Boolean).map(Number);\nconst lines = require('fs').readFileSync(0, 'utf8').split('\\n');\nconst solve = (L) => { const [n, k] = nums(L[0]); const a = nums(L[1]); const m = new Map([[0, 1]]); let s = 0, c = 0; for (const x of a) { s += x; c += m.get(s - k) || 0; m.set(s, (m.get(s) || 0) + 1); } return c; };\nconsole.log(solve(lines));\n"
+      }
+    ]
+  },
+  {
+    "title": "Longest Unique Window",
+    "description": "Given a string of lowercase letters, find the length of the longest contiguous part in which no letter appears twice.\n\nInput format:\nOne line: the string.\n\nOutput format:\nOne integer.\n\nConstraints:\n1 <= length <= 100000.",
+    "difficulty": "medium",
+    "tags": "array",
+    "visibleTestCases": [
+      {
+        "input": "abcabcbb",
+        "output": "3",
+        "explanation": "Slide a window and move its left edge past the previous copy of any repeated letter. For this input the answer is 3."
+      },
+      {
+        "input": "bbbbb",
+        "output": "1",
+        "explanation": "Slide a window and move its left edge past the previous copy of any repeated letter. For this input the answer is 1."
+      }
+    ],
+    "hiddenTestCases": [
+      {
+        "input": "k",
+        "output": "1"
+      },
+      {
+        "input": "bq",
+        "output": "2"
+      },
+      {
+        "input": "iao",
+        "output": "3"
+      },
+      {
+        "input": "egiag",
+        "output": "4"
+      },
+      {
+        "input": "jedgibjl",
+        "output": "7"
+      },
+      {
+        "input": "ibsegvdmvlgmmc",
+        "output": "8"
+      },
+      {
+        "input": "cccbaefedaacbceeffceafdfbafafd",
+        "output": "5"
+      },
+      {
+        "input": "ccuputqfpeiddhicniudgdfafmlattupbigpafhsgdebprjihgheihojgehbetuutndudu",
+        "output": "12"
+      }
+    ],
+    "startCode": [],
+    "referenceSolution": [
+      {
+        "language": "JavaScript",
+        "completeCode": "const nums = (s) => s.trim().split(/\\s+/).filter(Boolean).map(Number);\nconst lines = require('fs').readFileSync(0, 'utf8').split('\\n');\nconst solve = (L) => { const s = L[0].trim(); const last = {}; let best = 0, st = 0; for (let i = 0; i < s.length; i++) { const ch = s[i]; if (last[ch] !== undefined && last[ch] >= st) st = last[ch] + 1; last[ch] = i; best = Math.max(best, i - st + 1); } return best; };\nconsole.log(solve(lines));\n"
+      }
+    ]
+  },
+  {
+    "title": "Trapping Rain Water",
+    "description": "A row of bars has the given heights, each of width 1. After rain, water collects between the bars. Compute the total units of water trapped.\n\nInput format:\nLine 1: integer n.\nLine 2: n non-negative integers, the heights.\n\nOutput format:\nOne integer.\n\nConstraints:\n1 <= n <= 100000, 0 <= height <= 100000.",
+    "difficulty": "hard",
+    "tags": "array",
+    "visibleTestCases": [
+      {
+        "input": "12\n0 1 0 2 1 0 1 3 2 1 2 1",
+        "output": "6",
+        "explanation": "Each bar holds water up to the lower of the tallest bar on its left and on its right. For this input the answer is 6."
+      },
+      {
+        "input": "6\n4 2 0 3 2 5",
+        "output": "9",
+        "explanation": "Each bar holds water up to the lower of the tallest bar on its left and on its right. For this input the answer is 9."
+      }
+    ],
+    "hiddenTestCases": [
+      {
+        "input": "1\n4",
+        "output": "0"
+      },
+      {
+        "input": "2\n5 8",
+        "output": "0"
+      },
+      {
+        "input": "3\n3 4 3",
+        "output": "0"
+      },
+      {
+        "input": "5\n6 4 5 3 0",
+        "output": "1"
+      },
+      {
+        "input": "8\n4 5 7 2 3 6 2 5",
+        "output": "10"
+      },
+      {
+        "input": "14\n5 4 7 5 4 8 6 0 9 2 5 7 3 3",
+        "output": "23"
+      },
+      {
+        "input": "30\n8 4 2 9 3 0 9 8 9 1 8 2 0 0 9 5 2 7 6 9 0 6 5 3 5 4 0 8 6 9",
+        "output": "120"
+      },
+      {
+        "input": "70\n7 6 7 3 3 6 9 4 0 5 7 8 2 5 9 5 6 6 7 7 1 7 2 8 9 1 7 9 1 8 3 3 6 2 6 0 9 7 7 4 4 1 1 7 1 8 0 5 4 0 1 0 3 8 7 8 8 5 7 6 0 4 4 5 5 5 7 5 4 7",
+        "output": "230"
+      }
+    ],
+    "startCode": [],
+    "referenceSolution": [
+      {
+        "language": "JavaScript",
+        "completeCode": "const nums = (s) => s.trim().split(/\\s+/).filter(Boolean).map(Number);\nconst lines = require('fs').readFileSync(0, 'utf8').split('\\n');\nconst solve = (L) => { const h = nums(L[1]); let l = 0, r = h.length - 1, lm = 0, rm = 0, w = 0; while (l < r) { if (h[l] < h[r]) { lm = Math.max(lm, h[l]); w += lm - h[l]; l++; } else { rm = Math.max(rm, h[r]); w += rm - h[r]; r--; } } return w; };\nconsole.log(solve(lines));\n"
+      }
+    ]
+  },
+  {
+    "title": "Merge Overlapping Intervals",
+    "description": "Merge all intervals that overlap or touch (an interval ending at 4 and one starting at 4 are merged). Print the merged intervals in increasing order.\n\nInput format:\nLine 1: integer n.\nNext n lines: two integers l and r with l <= r.\n\nOutput format:\nOne merged interval per line as \"l r\".\n\nConstraints:\n1 <= n <= 100000, |l|, |r| <= 1000000000.",
+    "difficulty": "medium",
+    "tags": "array",
+    "visibleTestCases": [
+      {
+        "input": "4\n1 3\n2 6\n8 10\n15 18",
+        "output": "1 6\n8 10\n15 18",
+        "explanation": "Sort by start, then extend the last merged interval whenever the next one begins inside it. For this input the answer is 1 6 | 8 10 | 15 18."
+      },
+      {
+        "input": "2\n1 4\n4 5",
+        "output": "1 5",
+        "explanation": "Sort by start, then extend the last merged interval whenever the next one begins inside it. For this input the answer is 1 5."
+      }
+    ],
+    "hiddenTestCases": [
+      {
+        "input": "1\n37 42",
+        "output": "37 42"
+      },
+      {
+        "input": "2\n10 12\n29 31",
+        "output": "10 12\n29 31"
+      },
+      {
+        "input": "3\n33 38\n27 30\n11 12",
+        "output": "11 12\n27 30\n33 38"
+      },
+      {
+        "input": "5\n33 33\n24 32\n39 41\n4 12\n20 26",
+        "output": "4 12\n20 32\n33 33\n39 41"
+      },
+      {
+        "input": "8\n38 38\n24 30\n38 44\n35 43\n18 19\n31 32\n5 5\n31 31",
+        "output": "5 5\n18 19\n24 30\n31 32\n35 44"
+      },
+      {
+        "input": "14\n33 33\n32 39\n10 12\n15 20\n28 36\n11 11\n17 18\n37 39\n6 12\n33 34\n14 15\n30 37\n30 35\n40 41",
+        "output": "6 12\n14 20\n28 39\n40 41"
+      },
+      {
+        "input": "30\n30 38\n15 19\n10 17\n16 17\n36 39\n6 14\n10 16\n19 24\n20 26\n9 11\n10 11\n19 21\n38 43\n38 43\n21 28\n25 30\n4 9\n7 8\n16 20\n8 8\n29 34\n24 26\n40 44\n29 35\n20 20\n19 22\n12 15\n19 25\n19 27\n32 38",
+        "output": "4 44"
+      },
+      {
+        "input": "70\n24 25\n0 7\n5 13\n31 39\n22 28\n15 16\n30 30\n29 32\n27 31\n36 39\n34 37\n31 35\n35 37\n38 38\n16 23\n33 36\n32 35\n30 30\n29 30\n18 18\n36 44\n40 44\n0 0\n21 29\n35 41\n35 35\n26 34\n33 38\n24 24\n2 9\n10 17\n28 31\n23 30\n19 21\n2 2\n9 13\n20 27\n32 37\n38 39\n18 23\n35 40\n8 13\n23 24\n40 46\n25 33\n3 5\n37 38\n25 33\n3 9\n10 11\n28 32\n23 30\n19 21\n39 39\n5 13\n3 3\n30 31\n12 15\n38 40\n39 47\n29 36\n19 23\n20 21\n13 18\n28 30\n2 2\n36 41\n39 40\n28 28\n37 45",
+        "output": "0 47"
+      }
+    ],
+    "startCode": [],
+    "referenceSolution": [
+      {
+        "language": "JavaScript",
+        "completeCode": "const nums = (s) => s.trim().split(/\\s+/).filter(Boolean).map(Number);\nconst lines = require('fs').readFileSync(0, 'utf8').split('\\n');\nconst solve = (L) => { const n = nums(L[0])[0]; const iv = []; for (let i = 1; i <= n; i++) iv.push(nums(L[i])); iv.sort((a, b) => a[0] - b[0] || a[1] - b[1]); const out = []; for (const [l, r] of iv) { if (out.length && l <= out[out.length - 1][1]) out[out.length - 1][1] = Math.max(out[out.length - 1][1], r); else out.push([l, r]); } return out.map((x) => x.join(' ')).join('\\n'); };\nconsole.log(solve(lines));\n"
+      }
+    ]
+  },
+  {
+    "title": "Smallest Missing Positive",
+    "description": "Find the smallest positive integer (1, 2, 3, ...) that does not appear in the list.\n\nInput format:\nLine 1: integer n.\nLine 2: n integers.\n\nOutput format:\nOne integer.\n\nConstraints:\n1 <= n <= 100000, |value| <= 1000000000.",
+    "difficulty": "hard",
+    "tags": "array",
+    "visibleTestCases": [
+      {
+        "input": "4\n3 4 -1 1",
+        "output": "2",
+        "explanation": "The answer is at most n + 1, so scan upward from 1 until a value is absent. For this input the answer is 2."
+      },
+      {
+        "input": "3\n1 2 0",
+        "output": "3",
+        "explanation": "The answer is at most n + 1, so scan upward from 1 until a value is absent. For this input the answer is 3."
+      }
+    ],
+    "hiddenTestCases": [
+      {
+        "input": "1\n1",
+        "output": "2"
+      },
+      {
+        "input": "2\n3 4",
+        "output": "1"
+      },
+      {
+        "input": "3\n3 2 2",
+        "output": "1"
+      },
+      {
+        "input": "5\n-3 -1 2 6 1",
+        "output": "3"
+      },
+      {
+        "input": "8\n8 4 4 -3 7 3 7 -3",
+        "output": "1"
+      },
+      {
+        "input": "14\n0 14 7 15 -2 13 -2 10 7 16 10 1 11 6",
+        "output": "2"
+      },
+      {
+        "input": "30\n12 15 1 -3 15 31 28 11 17 26 31 0 28 13 32 14 -3 8 28 23 14 1 28 1 13 15 27 16 12 32",
+        "output": "2"
+      },
+      {
+        "input": "70\n32 4 62 -1 64 35 37 3 53 34 72 47 72 31 27 6 60 18 38 18 71 8 26 45 66 -3 0 24 9 0 46 14 57 17 15 67 41 6 59 66 55 34 61 37 43 43 31 27 59 57 28 71 61 35 68 18 16 42 9 34 41 43 41 24 37 12 21 67 62 25",
+        "output": "1"
+      }
+    ],
+    "startCode": [],
+    "referenceSolution": [
+      {
+        "language": "JavaScript",
+        "completeCode": "const nums = (s) => s.trim().split(/\\s+/).filter(Boolean).map(Number);\nconst lines = require('fs').readFileSync(0, 'utf8').split('\\n');\nconst solve = (L) => { const s = new Set(nums(L[1])); let i = 1; while (s.has(i)) i++; return i; };\nconsole.log(solve(lines));\n"
+      }
+    ]
+  },
+  {
+    "title": "Majority Element",
+    "description": "A list is guaranteed to contain a value that appears more than n/2 times. Find it.\n\nInput format:\nLine 1: integer n.\nLine 2: n integers.\n\nOutput format:\nOne integer, the majority value.\n\nConstraints:\n1 <= n <= 100000, a majority element always exists.",
+    "difficulty": "easy",
+    "tags": "array",
+    "visibleTestCases": [
+      {
+        "input": "5\n3 3 4 2 3",
+        "output": "3",
+        "explanation": "Pair off different values; the majority value outlasts every other value combined. For this input the answer is 3."
+      },
+      {
+        "input": "1\n7",
+        "output": "7",
+        "explanation": "Pair off different values; the majority value outlasts every other value combined. For this input the answer is 7."
+      }
+    ],
+    "hiddenTestCases": [
+      {
+        "input": "1\n6",
+        "output": "6"
+      },
+      {
+        "input": "2\n1 1",
+        "output": "1"
+      },
+      {
+        "input": "3\n7 7 4",
+        "output": "7"
+      },
+      {
+        "input": "5\n1 1 1 6 2",
+        "output": "1"
+      },
+      {
+        "input": "8\n3 8 4 1 3 3 3 3",
+        "output": "3"
+      },
+      {
+        "input": "14\n2 2 2 3 4 2 3 6 2 2 5 2 2 1",
+        "output": "2"
+      },
+      {
+        "input": "30\n5 5 2 2 5 5 2 7 3 5 5 4 4 5 5 5 5 5 1 3 5 5 5 9 5 5 4 5 3 5",
+        "output": "5"
+      },
+      {
+        "input": "70\n9 9 9 2 5 3 3 9 9 9 9 5 1 9 5 9 9 8 2 9 9 6 9 2 5 9 7 7 9 7 9 9 7 7 9 9 9 2 9 9 9 3 4 6 9 9 9 9 4 4 9 9 6 9 8 6 9 9 9 9 8 9 9 8 9 1 2 7 4 9",
+        "output": "9"
+      }
+    ],
+    "startCode": [],
+    "referenceSolution": [
+      {
+        "language": "JavaScript",
+        "completeCode": "const nums = (s) => s.trim().split(/\\s+/).filter(Boolean).map(Number);\nconst lines = require('fs').readFileSync(0, 'utf8').split('\\n');\nconst solve = (L) => { const a = nums(L[1]); let c = null, k = 0; for (const x of a) { if (k === 0) { c = x; k = 1; } else if (x === c) k++; else k--; } return c; };\nconsole.log(solve(lines));\n"
+      }
+    ]
+  },
+  {
+    "title": "Best Window Of K",
+    "description": "Find the largest sum of k consecutive elements in the list.\n\nInput format:\nLine 1: two integers n and k.\nLine 2: n integers.\n\nOutput format:\nOne integer.\n\nConstraints:\n1 <= k <= n <= 100000, |value| <= 10000.",
+    "difficulty": "easy",
+    "tags": "array",
+    "visibleTestCases": [
+      {
+        "input": "6 3\n1 -2 3 4 -1 2",
+        "output": "6",
+        "explanation": "Slide a window of size k, adding the new element and dropping the old one each step. For this input the answer is 6."
+      },
+      {
+        "input": "2 2\n-5 -6",
+        "output": "-11",
+        "explanation": "Slide a window of size k, adding the new element and dropping the old one each step. For this input the answer is -11."
+      }
+    ],
+    "hiddenTestCases": [
+      {
+        "input": "1 1\n3",
+        "output": "3"
+      },
+      {
+        "input": "2 2\n5 0",
+        "output": "5"
+      },
+      {
+        "input": "3 2\n-7 -1 -8",
+        "output": "-8"
+      },
+      {
+        "input": "5 3\n5 7 3 -6 -6",
+        "output": "15"
+      },
+      {
+        "input": "8 6\n2 -3 9 -8 -4 5 -8 -2",
+        "output": "1"
+      },
+      {
+        "input": "14 11\n-6 -3 -3 -5 4 -3 5 9 8 2 -9 -4 -1 -1",
+        "output": "5"
+      },
+      {
+        "input": "30 7\n-2 7 0 1 3 0 -1 -8 2 8 6 -5 2 6 3 2 5 5 -8 -7 7 8 5 -8 9 5 -5 -4 -2 -8",
+        "output": "22"
+      },
+      {
+        "input": "70 70\n4 -7 4 6 6 -1 9 5 -6 0 -1 3 3 -1 -6 -3 -8 -8 7 2 9 -6 7 3 8 4 -3 -2 9 6 4 -5 -9 -2 -2 2 -6 5 0 -8 -6 -6 -8 0 7 -5 0 3 -8 8 -9 -9 -1 -7 -2 -9 2 0 9 3 -9 2 -9 -3 -6 0 -3 -7 7 -3",
+        "output": "-47"
+      }
+    ],
+    "startCode": [],
+    "referenceSolution": [
+      {
+        "language": "JavaScript",
+        "completeCode": "const nums = (s) => s.trim().split(/\\s+/).filter(Boolean).map(Number);\nconst lines = require('fs').readFileSync(0, 'utf8').split('\\n');\nconst solve = (L) => { const [n, k] = nums(L[0]); const a = nums(L[1]); let s = 0; for (let i = 0; i < k; i++) s += a[i]; let b = s; for (let i = k; i < n; i++) { s += a[i] - a[i - k]; b = Math.max(b, s); } return b; };\nconsole.log(solve(lines));\n"
+      }
+    ]
+  },
+  {
+    "title": "Triplets That Cancel Out",
+    "description": "Count the distinct triplets of values (a, b, c) taken from different positions of the list with a + b + c = 0. Two triplets are the same if they hold the same three values, regardless of order or position.\n\nInput format:\nLine 1: integer n.\nLine 2: n integers.\n\nOutput format:\nOne integer.\n\nConstraints:\n1 <= n <= 3000, |value| <= 100000.",
+    "difficulty": "medium",
+    "tags": "array",
+    "visibleTestCases": [
+      {
+        "input": "6\n-1 0 1 2 -1 -4",
+        "output": "2",
+        "explanation": "Sort, fix the first value, then close in from both ends while skipping repeated values. For this input the answer is 2."
+      },
+      {
+        "input": "3\n0 0 0",
+        "output": "1",
+        "explanation": "Sort, fix the first value, then close in from both ends while skipping repeated values. For this input the answer is 1."
+      }
+    ],
+    "hiddenTestCases": [
+      {
+        "input": "1\n1",
+        "output": "0"
+      },
+      {
+        "input": "2\n2 -1",
+        "output": "0"
+      },
+      {
+        "input": "3\n-2 1 0",
+        "output": "0"
+      },
+      {
+        "input": "5\n0 2 1 5 -2",
+        "output": "1"
+      },
+      {
+        "input": "8\n-5 -1 4 -5 2 -2 -4 1",
+        "output": "1"
+      },
+      {
+        "input": "14\n1 -3 -2 -1 -2 -5 0 5 0 -5 2 4 -2 0",
+        "output": "9"
+      },
+      {
+        "input": "30\n-1 -4 0 3 1 1 -2 -5 -1 3 -1 0 4 5 -1 -4 -1 3 -5 1 -3 -1 -1 0 -2 4 2 5 1 5",
+        "output": "17"
+      },
+      {
+        "input": "70\n3 -2 4 -3 -5 -2 5 -3 -3 4 4 4 1 2 -2 1 3 -5 4 3 0 1 3 5 4 1 4 1 3 5 3 -3 -5 5 1 3 4 -2 -4 -2 0 -3 5 -1 1 -1 3 -4 1 -1 -2 -2 5 4 3 1 1 4 -4 5 2 4 -3 -4 -5 1 5 1 2 -5",
+        "output": "17"
+      }
+    ],
+    "startCode": [],
+    "referenceSolution": [
+      {
+        "language": "JavaScript",
+        "completeCode": "const nums = (s) => s.trim().split(/\\s+/).filter(Boolean).map(Number);\nconst lines = require('fs').readFileSync(0, 'utf8').split('\\n');\nconst solve = (L) => { const a = nums(L[1]).sort((x, y) => x - y); const n = a.length; let c = 0; for (let i = 0; i < n - 2; i++) { if (i > 0 && a[i] === a[i - 1]) continue; let l = i + 1, r = n - 1; while (l < r) { const s = a[i] + a[l] + a[r]; if (s < 0) l++; else if (s > 0) r--; else { c++; l++; r--; while (l < r && a[l] === a[l - 1]) l++; while (l < r && a[r] === a[r + 1]) r--; } } } return c; };\nconsole.log(solve(lines));\n"
+      }
+    ]
+  },
+  {
+    "title": "Container With Most Water",
+    "description": "Vertical lines stand at positions 0, 1, 2, ... with the given heights. Pick two lines; with the x-axis they form a container whose area is (distance between them) * (shorter height). Find the largest area.\n\nInput format:\nLine 1: integer n.\nLine 2: n non-negative integers.\n\nOutput format:\nOne integer.\n\nConstraints:\n2 <= n <= 100000, 0 <= height <= 10000.",
+    "difficulty": "medium",
+    "tags": "array",
+    "visibleTestCases": [
+      {
+        "input": "9\n1 8 6 2 5 4 8 3 7",
+        "output": "49",
+        "explanation": "Start with the widest pair and always move the shorter line inward. For this input the answer is 49."
+      },
+      {
+        "input": "2\n1 1",
+        "output": "1",
+        "explanation": "Start with the widest pair and always move the shorter line inward. For this input the answer is 1."
+      }
+    ],
+    "hiddenTestCases": [
+      {
+        "input": "2\n13 1",
+        "output": "1"
+      },
+      {
+        "input": "2\n16 7",
+        "output": "7"
+      },
+      {
+        "input": "3\n18 5 10",
+        "output": "20"
+      },
+      {
+        "input": "5\n11 2 13 2 7",
+        "output": "28"
+      },
+      {
+        "input": "8\n6 4 7 13 8 11 10 17",
+        "output": "52"
+      },
+      {
+        "input": "14\n0 6 11 5 11 6 10 3 20 13 8 16 18 7",
+        "output": "110"
+      },
+      {
+        "input": "30\n17 9 17 5 17 8 0 0 1 12 20 6 20 7 1 9 9 15 20 7 1 13 9 6 15 6 6 4 15 3",
+        "output": "420"
+      },
+      {
+        "input": "70\n6 1 1 5 5 11 8 20 8 6 14 12 19 19 19 5 3 20 5 18 19 10 4 5 9 2 19 16 2 15 15 15 19 7 20 5 4 20 9 4 12 7 2 18 12 7 7 14 17 13 5 20 20 8 4 0 13 19 17 4 13 4 11 13 19 5 6 15 15 16",
+        "output": "1083"
+      }
+    ],
+    "startCode": [],
+    "referenceSolution": [
+      {
+        "language": "JavaScript",
+        "completeCode": "const nums = (s) => s.trim().split(/\\s+/).filter(Boolean).map(Number);\nconst lines = require('fs').readFileSync(0, 'utf8').split('\\n');\nconst solve = (L) => { const h = nums(L[1]); let l = 0, r = h.length - 1, b = 0; while (l < r) { b = Math.max(b, Math.min(h[l], h[r]) * (r - l)); if (h[l] < h[r]) l++; else r--; } return b; };\nconsole.log(solve(lines));\n"
+      }
+    ]
+  },
+  {
+    "title": "Warmer Days Ahead",
+    "description": "For each day, print how many days you must wait until a strictly warmer temperature. Print 0 if no later day is warmer.\n\nInput format:\nLine 1: integer n.\nLine 2: n daily temperatures.\n\nOutput format:\nn integers separated by single spaces.\n\nConstraints:\n1 <= n <= 100000, 30 <= temperature <= 100.",
+    "difficulty": "medium",
+    "tags": "array",
+    "visibleTestCases": [
+      {
+        "input": "8\n73 74 75 71 69 72 76 73",
+        "output": "1 1 4 2 1 1 0 0",
+        "explanation": "Keep a stack of days still waiting for a warmer one; a new warmer day resolves them. For this input the answer is 1 1 4 2 1 1 0 0."
+      },
+      {
+        "input": "3\n30 40 50",
+        "output": "1 1 0",
+        "explanation": "Keep a stack of days still waiting for a warmer one; a new warmer day resolves them. For this input the answer is 1 1 0."
+      }
+    ],
+    "hiddenTestCases": [
+      {
+        "input": "1\n31",
+        "output": "0"
+      },
+      {
+        "input": "2\n61 90",
+        "output": "1 0"
+      },
+      {
+        "input": "3\n89 94 60",
+        "output": "1 0 0"
+      },
+      {
+        "input": "5\n53 60 77 41 88",
+        "output": "1 1 2 1 0"
+      },
+      {
+        "input": "8\n39 66 47 89 82 39 43 95",
+        "output": "1 2 1 4 3 1 1 0"
+      },
+      {
+        "input": "14\n69 57 64 76 59 54 52 37 33 87 44 76 48 91",
+        "output": "3 1 1 6 5 4 3 2 1 4 1 2 1 0"
+      },
+      {
+        "input": "30\n70 70 68 87 33 54 69 50 82 41 55 76 99 40 77 42 70 49 71 95 89 33 63 94 34 40 71 78 76 68",
+        "output": "3 2 1 9 1 1 2 1 4 1 1 1 0 1 5 1 2 1 1 0 3 1 1 0 1 1 1 0 0 0"
+      },
+      {
+        "input": "70\n83 45 54 50 73 38 51 52 84 49 87 81 60 73 98 92 57 43 53 89 97 51 61 65 38 49 55 99 75 98 86 69 35 90 74 39 69 66 35 69 74 75 41 50 51 57 66 50 61 70 37 31 67 74 75 41 71 41 76 71 96 71 51 56 96 77 42 98 42 63",
+        "output": "8 1 2 1 4 1 1 1 2 1 4 3 1 1 13 5 3 1 1 1 7 1 1 4 1 1 1 0 1 0 3 2 1 27 7 1 4 2 1 1 1 17 1 1 1 1 3 1 1 4 2 1 1 1 4 1 2 1 2 1 7 3 1 1 3 2 1 0 1 0"
+      }
+    ],
+    "startCode": [],
+    "referenceSolution": [
+      {
+        "language": "JavaScript",
+        "completeCode": "const nums = (s) => s.trim().split(/\\s+/).filter(Boolean).map(Number);\nconst lines = require('fs').readFileSync(0, 'utf8').split('\\n');\nconst solve = (L) => { const t = nums(L[1]); const out = Array(t.length).fill(0); const st = []; for (let i = 0; i < t.length; i++) { while (st.length && t[st[st.length - 1]] < t[i]) { const j = st.pop(); out[j] = i - j; } st.push(i); } return out.join(' '); };\nconsole.log(solve(lines));\n"
+      }
+    ]
+  },
+  {
+    "title": "Longest Consecutive Run",
+    "description": "Given an unsorted list of integers, find the length of the longest group of values that form consecutive integers (such as 4, 5, 6, 7), ignoring order and duplicates.\n\nInput format:\nLine 1: integer n.\nLine 2: n integers.\n\nOutput format:\nOne integer.\n\nConstraints:\n1 <= n <= 100000, |value| <= 1000000000.",
+    "difficulty": "medium",
+    "tags": "array",
+    "visibleTestCases": [
+      {
+        "input": "6\n100 4 200 1 3 2",
+        "output": "4",
+        "explanation": "Only start counting at values whose predecessor is absent, then walk upward in a set. For this input the answer is 4."
+      },
+      {
+        "input": "5\n0 3 7 2 5",
+        "output": "2",
+        "explanation": "Only start counting at values whose predecessor is absent, then walk upward in a set. For this input the answer is 2."
+      }
+    ],
+    "hiddenTestCases": [
+      {
+        "input": "1\n-1",
+        "output": "1"
+      },
+      {
+        "input": "2\n0 1",
+        "output": "2"
+      },
+      {
+        "input": "3\n-1 3 -2",
+        "output": "2"
+      },
+      {
+        "input": "5\n-5 2 4 0 -4",
+        "output": "2"
+      },
+      {
+        "input": "8\n3 -8 0 2 -1 -5 -8 -2",
+        "output": "3"
+      },
+      {
+        "input": "14\n-3 -14 -6 -13 2 -3 3 -7 7 -11 -2 11 4 10",
+        "output": "3"
+      },
+      {
+        "input": "30\n28 -8 -10 23 -17 -21 -3 19 18 23 20 6 -8 -11 8 -16 28 18 7 6 21 22 -8 11 -3 8 14 -13 -11 7",
+        "output": "6"
+      },
+      {
+        "input": "70\n52 -21 -56 30 -65 -12 -67 54 24 -48 25 68 -54 34 63 -45 39 -40 25 -31 67 -17 -13 50 -21 56 -31 50 -59 -48 -52 0 48 0 23 -56 -38 -10 67 -49 -54 -50 29 -37 -18 29 60 -17 42 43 -56 -38 -26 -2 -40 45 24 70 -49 21 -46 -70 -70 28 -1 41 60 -26 -52 -20",
+        "output": "3"
+      }
+    ],
+    "startCode": [],
+    "referenceSolution": [
+      {
+        "language": "JavaScript",
+        "completeCode": "const nums = (s) => s.trim().split(/\\s+/).filter(Boolean).map(Number);\nconst lines = require('fs').readFileSync(0, 'utf8').split('\\n');\nconst solve = (L) => { const s = new Set(nums(L[1])); let b = 0; for (const x of s) { if (!s.has(x - 1)) { let y = x; while (s.has(y + 1)) y++; b = Math.max(b, y - x + 1); } } return b; };\nconsole.log(solve(lines));\n"
+      }
+    ]
+  },
+  {
+    "title": "Rob The Houses",
+    "description": "Houses stand in a row, each holding some money. You may not rob two neighbouring houses. Find the most money you can take.\n\nInput format:\nLine 1: integer n.\nLine 2: n non-negative integers.\n\nOutput format:\nOne integer.\n\nConstraints:\n1 <= n <= 100000, 0 <= value <= 10000.",
+    "difficulty": "medium",
+    "tags": "dp",
+    "visibleTestCases": [
+      {
+        "input": "4\n1 2 3 1",
+        "output": "4",
+        "explanation": "At each house the best is either skipping it or taking it plus the best from two houses back. For this input the answer is 4."
+      },
+      {
+        "input": "5\n2 7 9 3 1",
+        "output": "12",
+        "explanation": "At each house the best is either skipping it or taking it plus the best from two houses back. For this input the answer is 12."
+      }
+    ],
+    "hiddenTestCases": [
+      {
+        "input": "1\n19",
+        "output": "19"
+      },
+      {
+        "input": "2\n3 9",
+        "output": "9"
+      },
+      {
+        "input": "3\n1 1 1",
+        "output": "2"
+      },
+      {
+        "input": "5\n18 15 16 2 11",
+        "output": "45"
+      },
+      {
+        "input": "8\n13 9 14 15 17 6 9 5",
+        "output": "53"
+      },
+      {
+        "input": "14\n13 12 8 7 4 3 18 18 8 14 7 2 15 14",
+        "output": "73"
+      },
+      {
+        "input": "30\n2 20 11 6 3 14 20 3 12 11 20 12 19 0 8 11 5 16 3 18 2 12 17 12 0 12 8 8 15 7",
+        "output": "193"
+      },
+      {
+        "input": "70\n11 14 16 17 11 13 12 1 2 4 12 12 1 15 1 11 11 13 18 18 19 9 5 9 14 7 17 13 13 5 4 18 6 13 9 0 8 16 10 8 9 1 11 0 20 8 16 17 14 0 20 11 10 7 6 3 4 20 15 12 8 4 14 3 14 10 16 7 15 4",
+        "output": "424"
+      }
+    ],
+    "startCode": [],
+    "referenceSolution": [
+      {
+        "language": "JavaScript",
+        "completeCode": "const nums = (s) => s.trim().split(/\\s+/).filter(Boolean).map(Number);\nconst lines = require('fs').readFileSync(0, 'utf8').split('\\n');\nconst solve = (L) => { const a = nums(L[1]); let p = 0, q = 0; for (const x of a) { const t = Math.max(q, p + x); p = q; q = t; } return q; };\nconsole.log(solve(lines));\n"
+      }
+    ]
+  },
+  {
+    "title": "Grid Paths Count",
+    "description": "A robot starts at the top-left of an r x c grid and may only move right or down. Count the paths to the bottom-right corner.\n\nInput format:\nOne line: two integers r and c.\n\nOutput format:\nOne integer.\n\nConstraints:\n1 <= r, c <= 16.",
+    "difficulty": "easy",
+    "tags": "dp",
+    "visibleTestCases": [
+      {
+        "input": "3 7",
+        "output": "28",
+        "explanation": "Each cell is reachable from the cell above plus the cell to its left. For this input the answer is 28."
+      },
+      {
+        "input": "2 2",
+        "output": "2",
+        "explanation": "Each cell is reachable from the cell above plus the cell to its left. For this input the answer is 2."
+      }
+    ],
+    "hiddenTestCases": [
+      {
+        "input": "3 2",
+        "output": "3"
+      },
+      {
+        "input": "3 3",
+        "output": "6"
+      },
+      {
+        "input": "5 2",
+        "output": "5"
+      },
+      {
+        "input": "6 6",
+        "output": "252"
+      },
+      {
+        "input": "12 15",
+        "output": "4457400"
+      },
+      {
+        "input": "6 1",
+        "output": "1"
+      },
+      {
+        "input": "9 8",
+        "output": "6435"
+      },
+      {
+        "input": "1 2",
+        "output": "1"
+      }
+    ],
+    "startCode": [],
+    "referenceSolution": [
+      {
+        "language": "JavaScript",
+        "completeCode": "const nums = (s) => s.trim().split(/\\s+/).filter(Boolean).map(Number);\nconst lines = require('fs').readFileSync(0, 'utf8').split('\\n');\nconst solve = (L) => { const [r, c] = nums(L[0]); const d = Array.from({ length: r }, () => Array(c).fill(1)); for (let i = 1; i < r; i++) for (let j = 1; j < c; j++) d[i][j] = d[i - 1][j] + d[i][j - 1]; return d[r - 1][c - 1]; };\nconsole.log(solve(lines));\n"
+      }
+    ]
+  },
+  {
+    "title": "Cheapest Grid Route",
+    "description": "Each cell of an r x c grid has a cost. Starting at the top-left, move only right or down to reach the bottom-right. Find the smallest possible sum of costs along the route (both end cells included).\n\nInput format:\nLine 1: two integers r and c.\nNext r lines: c integers each.\n\nOutput format:\nOne integer.\n\nConstraints:\n1 <= r, c <= 300, 0 <= cost <= 100.",
+    "difficulty": "medium",
+    "tags": "dp",
+    "visibleTestCases": [
+      {
+        "input": "3 3\n1 3 1\n1 5 1\n4 2 1",
+        "output": "7",
+        "explanation": "The best cost into a cell is its own cost plus the smaller of the best costs from above and from the left. For this input the answer is 7."
+      },
+      {
+        "input": "1 3\n1 2 3",
+        "output": "6",
+        "explanation": "The best cost into a cell is its own cost plus the smaller of the best costs from above and from the left. For this input the answer is 6."
+      }
+    ],
+    "hiddenTestCases": [
+      {
+        "input": "1 1\n6",
+        "output": "6"
+      },
+      {
+        "input": "2 1\n4\n7",
+        "output": "11"
+      },
+      {
+        "input": "3 1\n0\n5\n1",
+        "output": "6"
+      },
+      {
+        "input": "2 4\n3 5 6 4\n2 3 3 6",
+        "output": "17"
+      },
+      {
+        "input": "4 6\n5 0 7 0 7 0\n1 0 4 2 3 9\n8 9 6 0 6 3\n4 4 5 6 9 8",
+        "output": "28"
+      },
+      {
+        "input": "2 4\n0 8 8 4\n8 4 6 0",
+        "output": "18"
+      },
+      {
+        "input": "5 3\n1 0 0\n1 9 1\n6 0 4\n7 1 5\n4 3 7",
+        "output": "18"
+      },
+      {
+        "input": "3 8\n1 7 0 2 3 5 2 8\n7 9 9 5 2 7 9 5\n8 8 9 5 4 4 3 8",
+        "output": "34"
+      }
+    ],
+    "startCode": [],
+    "referenceSolution": [
+      {
+        "language": "JavaScript",
+        "completeCode": "const nums = (s) => s.trim().split(/\\s+/).filter(Boolean).map(Number);\nconst lines = require('fs').readFileSync(0, 'utf8').split('\\n');\nconst solve = (L) => { const [r, c] = nums(L[0]); const g = []; for (let i = 1; i <= r; i++) g.push(nums(L[i])); for (let i = 0; i < r; i++) for (let j = 0; j < c; j++) { if (i === 0 && j === 0) continue; const up = i > 0 ? g[i - 1][j] : Infinity; const lf = j > 0 ? g[i][j - 1] : Infinity; g[i][j] += Math.min(up, lf); } return g[r - 1][c - 1]; };\nconsole.log(solve(lines));\n"
+      }
+    ]
+  },
+  {
+    "title": "Subset Sum Possible",
+    "description": "Given positive integers, decide whether some subset of them adds up to exactly the target. Print YES or NO.\n\nInput format:\nLine 1: two integers n and target.\nLine 2: n positive integers.\n\nOutput format:\nYES or NO.\n\nConstraints:\n1 <= n <= 100, 1 <= target <= 10000, 1 <= value <= 10000.",
+    "difficulty": "medium",
+    "tags": "dp",
+    "visibleTestCases": [
+      {
+        "input": "5 9\n3 34 4 12 5",
+        "output": "YES",
+        "explanation": "Track which sums are reachable, processing each number once. For this input the answer is YES."
+      },
+      {
+        "input": "3 30\n3 34 4",
+        "output": "NO",
+        "explanation": "Track which sums are reachable, processing each number once. For this input the answer is NO."
+      }
+    ],
+    "hiddenTestCases": [
+      {
+        "input": "1 18\n11",
+        "output": "NO"
+      },
+      {
+        "input": "2 19\n12 8",
+        "output": "NO"
+      },
+      {
+        "input": "3 27\n12 5 15",
+        "output": "YES"
+      },
+      {
+        "input": "5 19\n10 7 11 13 7",
+        "output": "NO"
+      },
+      {
+        "input": "8 10\n11 6 6 13 13 13 9 10",
+        "output": "YES"
+      },
+      {
+        "input": "14 25\n12 10 5 14 5 5 2 7 10 12 12 2 14 7",
+        "output": "YES"
+      },
+      {
+        "input": "15 7\n7 6 9 8 15 3 5 14 12 6 14 6 2 3 6",
+        "output": "YES"
+      },
+      {
+        "input": "15 28\n8 2 9 5 14 3 5 11 6 3 4 1 10 11 4",
+        "output": "YES"
+      }
+    ],
+    "startCode": [],
+    "referenceSolution": [
+      {
+        "language": "JavaScript",
+        "completeCode": "const nums = (s) => s.trim().split(/\\s+/).filter(Boolean).map(Number);\nconst lines = require('fs').readFileSync(0, 'utf8').split('\\n');\nconst solve = (L) => { const [n, t] = nums(L[0]); const a = nums(L[1]); const d = Array(t + 1).fill(false); d[0] = true; for (const x of a) for (let s = t; s >= x; s--) if (d[s - x]) d[s] = true; return d[t] ? 'YES' : 'NO'; };\nconsole.log(solve(lines));\n"
+      }
+    ]
+  },
+  {
+    "title": "Longest Common Subsequence",
+    "description": "Given two lowercase strings, find the length of their longest common subsequence (characters in the same order, not necessarily adjacent).\n\nInput format:\nLine 1: first string.\nLine 2: second string.\n\nOutput format:\nOne integer.\n\nConstraints:\n1 <= length of each string <= 1000.",
+    "difficulty": "medium",
+    "tags": "dp",
+    "visibleTestCases": [
+      {
+        "input": "abcde\nace",
+        "output": "3",
+        "explanation": "Compare prefixes: matching last letters extend the diagonal answer, otherwise take the better of dropping one letter. For this input the answer is 3."
+      },
+      {
+        "input": "abc\ndef",
+        "output": "0",
+        "explanation": "Compare prefixes: matching last letters extend the diagonal answer, otherwise take the better of dropping one letter. For this input the answer is 0."
+      }
+    ],
+    "hiddenTestCases": [
+      {
+        "input": "a\nb",
+        "output": "0"
+      },
+      {
+        "input": "b\naa",
+        "output": "0"
+      },
+      {
+        "input": "ba\nc",
+        "output": "0"
+      },
+      {
+        "input": "abab\naab",
+        "output": "3"
+      },
+      {
+        "input": "bbcbacc\nab",
+        "output": "1"
+      },
+      {
+        "input": "aabbcaaa\nb",
+        "output": "1"
+      },
+      {
+        "input": "abbaaabbba\ncbcabbcabcbbaccacbabcabccabb",
+        "output": "10"
+      },
+      {
+        "input": "bbbccbabcbaccabbabcabccbabbabacbaabcbcbaaaaa\nccacaabbcaabaccacccacababaaacbaccbb",
+        "output": "25"
+      }
+    ],
+    "startCode": [],
+    "referenceSolution": [
+      {
+        "language": "JavaScript",
+        "completeCode": "const nums = (s) => s.trim().split(/\\s+/).filter(Boolean).map(Number);\nconst lines = require('fs').readFileSync(0, 'utf8').split('\\n');\nconst solve = (L) => { const a = L[0].trim(), b = L[1].trim(); const d = Array.from({ length: a.length + 1 }, () => Array(b.length + 1).fill(0)); for (let i = 1; i <= a.length; i++) for (let j = 1; j <= b.length; j++) d[i][j] = a[i - 1] === b[j - 1] ? d[i - 1][j - 1] + 1 : Math.max(d[i - 1][j], d[i][j - 1]); return d[a.length][b.length]; };\nconsole.log(solve(lines));\n"
+      }
+    ]
+  },
+  {
+    "title": "Knapsack Of Treasures",
+    "description": "You can carry at most W units of weight. Each of n items has a weight and a value and can be taken at most once. Find the largest total value you can carry.\n\nInput format:\nLine 1: two integers n and W.\nNext n lines: weight and value of an item.\n\nOutput format:\nOne integer.\n\nConstraints:\n1 <= n <= 100, 1 <= W <= 10000, 1 <= weight, value <= 1000.",
+    "difficulty": "medium",
+    "tags": "dp",
+    "visibleTestCases": [
+      {
+        "input": "3 50\n10 60\n20 100\n30 120",
+        "output": "220",
+        "explanation": "For each item, update capacities from high to low so the item is used once. For this input the answer is 220."
+      },
+      {
+        "input": "2 5\n6 10\n7 20",
+        "output": "0",
+        "explanation": "For each item, update capacities from high to low so the item is used once. For this input the answer is 0."
+      }
+    ],
+    "hiddenTestCases": [
+      {
+        "input": "1 7\n8 10",
+        "output": "0"
+      },
+      {
+        "input": "2 19\n13 21\n2 17",
+        "output": "38"
+      },
+      {
+        "input": "3 20\n8 34\n13 1\n7 28",
+        "output": "62"
+      },
+      {
+        "input": "5 14\n15 29\n3 47\n5 12\n8 24\n15 30",
+        "output": "71"
+      },
+      {
+        "input": "8 10\n1 24\n15 9\n14 48\n7 46\n8 8\n6 11\n8 46\n8 39",
+        "output": "70"
+      },
+      {
+        "input": "10 12\n6 9\n8 37\n11 10\n4 30\n5 20\n1 18\n6 2\n6 38\n6 38\n13 43",
+        "output": "86"
+      },
+      {
+        "input": "10 8\n4 9\n12 24\n13 29\n10 43\n2 25\n7 16\n5 1\n15 28\n5 26\n15 24",
+        "output": "51"
+      },
+      {
+        "input": "10 4\n10 44\n4 49\n15 22\n3 9\n6 50\n2 32\n15 40\n11 3\n8 30\n6 35",
+        "output": "49"
+      }
+    ],
+    "startCode": [],
+    "referenceSolution": [
+      {
+        "language": "JavaScript",
+        "completeCode": "const nums = (s) => s.trim().split(/\\s+/).filter(Boolean).map(Number);\nconst lines = require('fs').readFileSync(0, 'utf8').split('\\n');\nconst solve = (L) => { const [n, W] = nums(L[0]); const d = Array(W + 1).fill(0); for (let i = 1; i <= n; i++) { const [w, v] = nums(L[i]); for (let c = W; c >= w; c--) d[c] = Math.max(d[c], d[c - w] + v); } return d[W]; };\nconsole.log(solve(lines));\n"
+      }
+    ]
+  },
+  {
+    "title": "Count Palindromic Substrings",
+    "description": "Count the substrings of a string that read the same forwards and backwards. Substrings at different positions count separately, even if their letters match.\n\nInput format:\nOne line: a lowercase string.\n\nOutput format:\nOne integer.\n\nConstraints:\n1 <= length <= 2000.",
+    "difficulty": "medium",
+    "tags": "dp",
+    "visibleTestCases": [
+      {
+        "input": "abc",
+        "output": "3",
+        "explanation": "Expand outward from every centre while both ends match. For this input the answer is 3."
+      },
+      {
+        "input": "aaa",
+        "output": "6",
+        "explanation": "Expand outward from every centre while both ends match. For this input the answer is 6."
+      }
+    ],
+    "hiddenTestCases": [
+      {
+        "input": "a",
+        "output": "1"
+      },
+      {
+        "input": "aa",
+        "output": "3"
+      },
+      {
+        "input": "aaaaa",
+        "output": "15"
+      },
+      {
+        "input": "baaaabbb",
+        "output": "18"
+      },
+      {
+        "input": "aaaaaaaaaaaaaa",
+        "output": "105"
+      },
+      {
+        "input": "bccababccabbbbaabcacbcbabcaccc",
+        "output": "53"
+      },
+      {
+        "input": "baaabbbbbbbaaabbbaababaaaaabbaabaaababaabaaaabababbaababbbbbbbaaaaaaaa",
+        "output": "220"
+      },
+      {
+        "input": "b",
+        "output": "1"
+      }
+    ],
+    "startCode": [],
+    "referenceSolution": [
+      {
+        "language": "JavaScript",
+        "completeCode": "const nums = (s) => s.trim().split(/\\s+/).filter(Boolean).map(Number);\nconst lines = require('fs').readFileSync(0, 'utf8').split('\\n');\nconst solve = (L) => { const s = L[0].trim(); let c = 0; for (let m = 0; m < s.length; m++) for (const [l0, r0] of [[m, m], [m, m + 1]]) { let l = l0, r = r0; while (l >= 0 && r < s.length && s[l] === s[r]) { c++; l--; r++; } } return c; };\nconsole.log(solve(lines));\n"
+      }
+    ]
+  },
+  {
+    "title": "Decode The Digits",
+    "description": "The letters A to Z are encoded as 1 to 26. Given a string of digits, count the ways to decode it into letters. A leading zero, or a zero that cannot pair with the digit before it (as 10 or 20), makes a way invalid.\n\nInput format:\nOne line: a string of digits.\n\nOutput format:\nOne integer, the number of ways (0 if none).\n\nConstraints:\n1 <= length <= 30.",
+    "difficulty": "medium",
+    "tags": "dp",
+    "visibleTestCases": [
+      {
+        "input": "226",
+        "output": "3",
+        "explanation": "The ways to decode a prefix come from decoding one digit (if not 0) plus decoding two digits (if 10 to 26). For this input the answer is 3."
+      },
+      {
+        "input": "06",
+        "output": "0",
+        "explanation": "The ways to decode a prefix come from decoding one digit (if not 0) plus decoding two digits (if 10 to 26). For this input the answer is 0."
+      }
+    ],
+    "hiddenTestCases": [
+      {
+        "input": "0",
+        "output": "0"
+      },
+      {
+        "input": "25",
+        "output": "2"
+      },
+      {
+        "input": "089",
+        "output": "0"
+      },
+      {
+        "input": "00465",
+        "output": "0"
+      },
+      {
+        "input": "39773161",
+        "output": "2"
+      },
+      {
+        "input": "64243813861447",
+        "output": "8"
+      },
+      {
+        "input": "579393628043733835491155011381",
+        "output": "0"
+      },
+      {
+        "input": "336982106186210315932263334883",
+        "output": "12"
+      }
+    ],
+    "startCode": [],
+    "referenceSolution": [
+      {
+        "language": "JavaScript",
+        "completeCode": "const nums = (s) => s.trim().split(/\\s+/).filter(Boolean).map(Number);\nconst lines = require('fs').readFileSync(0, 'utf8').split('\\n');\nconst solve = (L) => { const s = L[0].trim(); const n = s.length; const d = Array(n + 1).fill(0); d[0] = 1; d[1] = s[0] === '0' ? 0 : 1; for (let i = 2; i <= n; i++) { if (s[i - 1] !== '0') d[i] += d[i - 1]; const t = +s.slice(i - 2, i); if (t >= 10 && t <= 26) d[i] += d[i - 2]; } return d[n]; };\nconsole.log(solve(lines));\n"
+      }
+    ]
+  },
+  {
+    "title": "Equal Sum Partition",
+    "description": "Decide whether a list of positive integers can be split into two groups with equal sums. Print YES or NO.\n\nInput format:\nLine 1: integer n.\nLine 2: n positive integers.\n\nOutput format:\nYES or NO.\n\nConstraints:\n1 <= n <= 100, 1 <= value <= 100.",
+    "difficulty": "medium",
+    "tags": "dp",
+    "visibleTestCases": [
+      {
+        "input": "4\n1 5 11 5",
+        "output": "YES",
+        "explanation": "Equal halves exist only if the total is even and some subset reaches exactly half of it. For this input the answer is YES."
+      },
+      {
+        "input": "3\n1 2 5",
+        "output": "NO",
+        "explanation": "Equal halves exist only if the total is even and some subset reaches exactly half of it. For this input the answer is NO."
+      }
+    ],
+    "hiddenTestCases": [
+      {
+        "input": "1\n3",
+        "output": "NO"
+      },
+      {
+        "input": "2\n8 4",
+        "output": "NO"
+      },
+      {
+        "input": "3\n2 1 9",
+        "output": "NO"
+      },
+      {
+        "input": "5\n5 6 5 9 3",
+        "output": "YES"
+      },
+      {
+        "input": "8\n4 8 8 5 3 9 3 3",
+        "output": "NO"
+      },
+      {
+        "input": "14\n3 3 6 10 1 10 4 10 7 9 8 10 3 2",
+        "output": "YES"
+      },
+      {
+        "input": "14\n4 7 2 5 10 1 3 10 7 6 2 5 3 9",
+        "output": "YES"
+      },
+      {
+        "input": "14\n9 6 5 6 1 8 8 9 6 2 1 9 10 7",
+        "output": "NO"
+      }
+    ],
+    "startCode": [],
+    "referenceSolution": [
+      {
+        "language": "JavaScript",
+        "completeCode": "const nums = (s) => s.trim().split(/\\s+/).filter(Boolean).map(Number);\nconst lines = require('fs').readFileSync(0, 'utf8').split('\\n');\nconst solve = (L) => { const a = nums(L[1]); const t = a.reduce((x, y) => x + y, 0); if (t % 2) return 'NO'; const h = t / 2; const d = Array(h + 1).fill(false); d[0] = true; for (const x of a) for (let s = h; s >= x; s--) if (d[s - x]) d[s] = true; return d[h] ? 'YES' : 'NO'; };\nconsole.log(solve(lines));\n"
+      }
+    ]
+  },
+  {
+    "title": "Longest Palindromic Subsequence",
+    "description": "Find the length of the longest subsequence of a string that is a palindrome. Characters keep their order but need not be adjacent.\n\nInput format:\nOne line: a lowercase string.\n\nOutput format:\nOne integer.\n\nConstraints:\n1 <= length <= 1000.",
+    "difficulty": "medium",
+    "tags": "dp",
+    "visibleTestCases": [
+      {
+        "input": "bbbab",
+        "output": "4",
+        "explanation": "If the two ends match they both join the answer for the inside; otherwise drop one end and take the better result. For this input the answer is 4."
+      },
+      {
+        "input": "cbbd",
+        "output": "2",
+        "explanation": "If the two ends match they both join the answer for the inside; otherwise drop one end and take the better result. For this input the answer is 2."
+      }
+    ],
+    "hiddenTestCases": [
+      {
+        "input": "b",
+        "output": "1"
+      },
+      {
+        "input": "aa",
+        "output": "2"
+      },
+      {
+        "input": "aaa",
+        "output": "3"
+      },
+      {
+        "input": "acaca",
+        "output": "5"
+      },
+      {
+        "input": "aaaaaaaa",
+        "output": "8"
+      },
+      {
+        "input": "bcacabbcbabbbb",
+        "output": "9"
+      },
+      {
+        "input": "abcaacbaaaaacccabcbaacabcbacba",
+        "output": "23"
+      },
+      {
+        "input": "babbbabaabbbbabbabbbaaabbbbabbabbaaabaabbaaaabbbaabaabbbbaaaaaaaababba",
+        "output": "53"
+      }
+    ],
+    "startCode": [],
+    "referenceSolution": [
+      {
+        "language": "JavaScript",
+        "completeCode": "const nums = (s) => s.trim().split(/\\s+/).filter(Boolean).map(Number);\nconst lines = require('fs').readFileSync(0, 'utf8').split('\\n');\nconst solve = (L) => { const s = L[0].trim(); const n = s.length; const d = Array.from({ length: n }, () => Array(n).fill(0)); for (let i = n - 1; i >= 0; i--) { d[i][i] = 1; for (let j = i + 1; j < n; j++) d[i][j] = s[i] === s[j] ? d[i + 1][j - 1] + 2 : Math.max(d[i + 1][j], d[i][j - 1]); } return d[0][n - 1]; };\nconsole.log(solve(lines));\n"
+      }
+    ]
+  },
+  {
+    "title": "Coin Combinations",
+    "description": "Given coin denominations (unlimited supply of each), count the different combinations that add up to the amount. Combinations that differ only in order are the same.\n\nInput format:\nLine 1: two integers n and amount.\nLine 2: n distinct positive integers.\n\nOutput format:\nOne integer.\n\nConstraints:\n1 <= n <= 10, 1 <= amount <= 300, 1 <= coin <= 300. The answer fits in a 64-bit integer.",
+    "difficulty": "medium",
+    "tags": "dp",
+    "visibleTestCases": [
+      {
+        "input": "3 5\n1 2 5",
+        "output": "4",
+        "explanation": "Loop over coins in the outer loop so each combination is counted once, regardless of order. For this input the answer is 4."
+      },
+      {
+        "input": "1 3\n2",
+        "output": "0",
+        "explanation": "Loop over coins in the outer loop so each combination is counted once, regardless of order. For this input the answer is 0."
+      }
+    ],
+    "hiddenTestCases": [
+      {
+        "input": "1 18\n7",
+        "output": "0"
+      },
+      {
+        "input": "1 9\n9",
+        "output": "1"
+      },
+      {
+        "input": "2 19\n10 6",
+        "output": "0"
+      },
+      {
+        "input": "2 6\n2 6",
+        "output": "2"
+      },
+      {
+        "input": "3 18\n6 10 7",
+        "output": "1"
+      },
+      {
+        "input": "1 28\n10",
+        "output": "0"
+      },
+      {
+        "input": "3 9\n1 6 3",
+        "output": "6"
+      },
+      {
+        "input": "1 20\n4",
+        "output": "1"
+      }
+    ],
+    "startCode": [],
+    "referenceSolution": [
+      {
+        "language": "JavaScript",
+        "completeCode": "const nums = (s) => s.trim().split(/\\s+/).filter(Boolean).map(Number);\nconst lines = require('fs').readFileSync(0, 'utf8').split('\\n');\nconst solve = (L) => { const [n, A] = nums(L[0]); const c = nums(L[1]); const d = Array(A + 1).fill(0n); d[0] = 1n; for (const x of c) for (let s = x; s <= A; s++) d[s] += d[s - x]; return d[A].toString(); };\nconsole.log(solve(lines));\n"
+      }
+    ]
+  },
+  {
+    "title": "Best Single Trade",
+    "description": "Given a stock price for each day, buy on one day and sell on a later day to make the largest profit. If no profit is possible, print 0.\n\nInput format:\nLine 1: integer n.\nLine 2: n prices.\n\nOutput format:\nOne integer.\n\nConstraints:\n1 <= n <= 100000, 0 <= price <= 10000.",
+    "difficulty": "easy",
+    "tags": "dp",
+    "visibleTestCases": [
+      {
+        "input": "6\n7 1 5 3 6 4",
+        "output": "5",
+        "explanation": "Track the cheapest price so far and the best profit from selling today. For this input the answer is 5."
+      },
+      {
+        "input": "5\n7 6 4 3 1",
+        "output": "0",
+        "explanation": "Track the cheapest price so far and the best profit from selling today. For this input the answer is 0."
+      }
+    ],
+    "hiddenTestCases": [
+      {
+        "input": "1\n8",
+        "output": "0"
+      },
+      {
+        "input": "2\n20 6",
+        "output": "0"
+      },
+      {
+        "input": "3\n29 20 25",
+        "output": "5"
+      },
+      {
+        "input": "5\n12 14 10 10 25",
+        "output": "15"
+      },
+      {
+        "input": "8\n1 14 28 17 28 19 8 3",
+        "output": "27"
+      },
+      {
+        "input": "14\n9 23 28 22 15 17 6 1 16 12 23 29 11 5",
+        "output": "28"
+      },
+      {
+        "input": "30\n12 11 19 25 16 21 3 14 4 8 23 18 3 23 20 4 30 30 6 29 25 2 2 4 2 9 23 2 9 2",
+        "output": "27"
+      },
+      {
+        "input": "70\n30 15 3 12 25 22 26 4 21 19 4 27 27 20 6 6 22 22 9 6 27 15 21 30 10 22 8 16 10 7 4 12 7 12 9 1 20 29 5 22 3 24 24 27 24 25 7 1 1 19 22 16 2 2 20 30 15 14 28 27 26 14 8 27 5 12 27 21 20 3",
+        "output": "29"
+      }
+    ],
+    "startCode": [],
+    "referenceSolution": [
+      {
+        "language": "JavaScript",
+        "completeCode": "const nums = (s) => s.trim().split(/\\s+/).filter(Boolean).map(Number);\nconst lines = require('fs').readFileSync(0, 'utf8').split('\\n');\nconst solve = (L) => { const p = nums(L[1]); let lo = Infinity, b = 0; for (const x of p) { lo = Math.min(lo, x); b = Math.max(b, x - lo); } return b; };\nconsole.log(solve(lines));\n"
+      }
+    ]
+  },
+  {
+    "title": "Middle Of The Chain",
+    "description": "A singly linked list stores a sequence of values. Print the value of the middle node. If the list has two middle nodes, print the second one.\n\nInput format:\nLine 1: integer n.\nLine 2: n values in list order.\n\nOutput format:\nOne integer.\n\nConstraints:\n1 <= n <= 100000.",
+    "difficulty": "easy",
+    "tags": "linkedList",
+    "visibleTestCases": [
+      {
+        "input": "5\n1 2 3 4 5",
+        "output": "3",
+        "explanation": "A slow pointer moving one step while a fast pointer moves two ends on the middle node. For this input the answer is 3."
+      },
+      {
+        "input": "6\n1 2 3 4 5 6",
+        "output": "4",
+        "explanation": "A slow pointer moving one step while a fast pointer moves two ends on the middle node. For this input the answer is 4."
+      }
+    ],
+    "hiddenTestCases": [
+      {
+        "input": "1\n43",
+        "output": "43"
+      },
+      {
+        "input": "2\n56 66",
+        "output": "66"
+      },
+      {
+        "input": "3\n92 69 85",
+        "output": "69"
+      },
+      {
+        "input": "5\n45 55 48 3 70",
+        "output": "48"
+      },
+      {
+        "input": "8\n73 36 75 43 79 79 43 -8",
+        "output": "79"
+      },
+      {
+        "input": "14\n10 95 -8 65 21 52 44 80 -1 -16 58 47 38 68",
+        "output": "80"
+      },
+      {
+        "input": "30\n98 28 78 32 41 76 28 36 38 -13 55 52 31 24 62 -17 95 29 53 32 55 19 55 53 -2 61 -13 91 7 -16",
+        "output": "-17"
+      },
+      {
+        "input": "70\n26 8 11 -13 96 98 31 -12 -2 80 34 37 99 28 79 92 76 83 52 94 13 1 -2 55 0 -2 67 10 41 71 1 65 -19 52 30 -2 40 -3 76 28 75 71 76 -16 55 93 -17 90 8 -6 -9 76 29 -18 80 -11 67 91 -17 84 91 57 56 14 81 6 27 -19 86 69",
+        "output": "-2"
+      }
+    ],
+    "startCode": [],
+    "referenceSolution": [
+      {
+        "language": "JavaScript",
+        "completeCode": "const nums = (s) => s.trim().split(/\\s+/).filter(Boolean).map(Number);\nconst lines = require('fs').readFileSync(0, 'utf8').split('\\n');\nconst solve = (L) => { const a = nums(L[1]); return a[Math.floor(a.length / 2)]; };\nconsole.log(solve(lines));\n"
+      }
+    ]
+  },
+  {
+    "title": "Remove Nth From End",
+    "description": "Remove the k-th node counted from the end of a singly linked list (k = 1 is the last node) and print the remaining list.\n\nInput format:\nLine 1: two integers n and k.\nLine 2: n values in list order.\n\nOutput format:\nThe remaining values separated by single spaces.\n\nConstraints:\n2 <= n <= 100000, 1 <= k <= n.",
+    "difficulty": "medium",
+    "tags": "linkedList",
+    "visibleTestCases": [
+      {
+        "input": "5 2\n1 2 3 4 5",
+        "output": "1 2 3 5",
+        "explanation": "Two pointers k nodes apart reach the node to delete when the front pointer hits the end. For this input the answer is 1 2 3 5."
+      },
+      {
+        "input": "2 2\n10 20",
+        "output": "20",
+        "explanation": "Two pointers k nodes apart reach the node to delete when the front pointer hits the end. For this input the answer is 20."
+      }
+    ],
+    "hiddenTestCases": [
+      {
+        "input": "2 2\n9 14",
+        "output": "14"
+      },
+      {
+        "input": "2 1\n13 -16",
+        "output": "13"
+      },
+      {
+        "input": "3 2\n-15 0 78",
+        "output": "-15 78"
+      },
+      {
+        "input": "5 1\n39 -6 -1 68 56",
+        "output": "39 -6 -1 68"
+      },
+      {
+        "input": "8 2\n48 16 0 74 25 71 52 2",
+        "output": "48 16 0 74 25 71 2"
+      },
+      {
+        "input": "14 2\n86 25 27 70 86 -13 37 13 87 94 94 77 38 18",
+        "output": "86 25 27 70 86 -13 37 13 87 94 94 77 18"
+      },
+      {
+        "input": "30 4\n75 41 70 -4 -4 67 33 30 49 19 63 -8 -10 19 98 77 67 87 11 8 67 64 39 21 66 6 52 -6 40 47",
+        "output": "75 41 70 -4 -4 67 33 30 49 19 63 -8 -10 19 98 77 67 87 11 8 67 64 39 21 66 6 -6 40 47"
+      },
+      {
+        "input": "70 47\n90 19 45 71 -1 42 77 30 78 46 5 28 -5 6 70 81 22 2 -3 9 69 -6 19 0 68 -9 -16 90 6 6 63 41 2 40 39 62 97 -16 40 16 -3 20 29 32 1 90 86 26 -5 41 57 68 21 36 -19 33 3 19 96 32 31 89 11 95 72 22 74 65 20 49",
+        "output": "90 19 45 71 -1 42 77 30 78 46 5 28 -5 6 70 81 22 2 -3 9 69 -6 19 68 -9 -16 90 6 6 63 41 2 40 39 62 97 -16 40 16 -3 20 29 32 1 90 86 26 -5 41 57 68 21 36 -19 33 3 19 96 32 31 89 11 95 72 22 74 65 20 49"
+      }
+    ],
+    "startCode": [],
+    "referenceSolution": [
+      {
+        "language": "JavaScript",
+        "completeCode": "const nums = (s) => s.trim().split(/\\s+/).filter(Boolean).map(Number);\nconst lines = require('fs').readFileSync(0, 'utf8').split('\\n');\nconst solve = (L) => { const [n, k] = nums(L[0]); const a = nums(L[1]); a.splice(n - k, 1); return a.join(' '); };\nconsole.log(solve(lines));\n"
+      }
+    ]
+  },
+  {
+    "title": "Where The Cycle Begins",
+    "description": "The last node of a singly linked list may point back to an earlier node, forming a cycle. You are given the 0-based index pos of the node the last node points to, or -1 if there is no cycle. Print the value stored in the node where the cycle begins, or -1 if there is no cycle.\n\nInput format:\nLine 1: two integers n and pos.\nLine 2: n values in list order.\n\nOutput format:\nOne integer.\n\nConstraints:\n1 <= n <= 100000, -1 <= pos < n.",
+    "difficulty": "medium",
+    "tags": "linkedList",
+    "visibleTestCases": [
+      {
+        "input": "4 1\n3 2 0 -4",
+        "output": "2",
+        "explanation": "With a cycle, Floyd's slow and fast pointers meet inside it; restarting one at the head leads both to the entry node. For this input the answer is 2."
+      },
+      {
+        "input": "2 -1\n1 2",
+        "output": "-1",
+        "explanation": "With a cycle, Floyd's slow and fast pointers meet inside it; restarting one at the head leads both to the entry node. For this input the answer is -1."
+      }
+    ],
+    "hiddenTestCases": [
+      {
+        "input": "1 0\n-10",
+        "output": "-10"
+      },
+      {
+        "input": "2 1\n3 40",
+        "output": "40"
+      },
+      {
+        "input": "3 0\n33 -4 73",
+        "output": "33"
+      },
+      {
+        "input": "5 4\n14 55 84 3 89",
+        "output": "89"
+      },
+      {
+        "input": "8 3\n-16 30 63 19 27 63 24 49",
+        "output": "19"
+      },
+      {
+        "input": "14 1\n-3 23 60 77 78 17 24 68 6 52 87 -2 79 74",
+        "output": "23"
+      },
+      {
+        "input": "30 2\n34 -19 79 60 29 64 91 76 82 93 80 60 25 76 18 -4 42 -13 76 31 21 86 22 19 51 -7 1 -17 -14 73",
+        "output": "79"
+      },
+      {
+        "input": "70 42\n-2 8 64 72 37 74 5 73 77 -20 85 -8 63 61 -9 49 25 -17 0 9 -3 -2 -16 -16 51 54 95 42 33 70 54 96 30 15 95 30 25 89 95 31 22 84 64 26 -11 -3 20 47 81 80 83 99 67 64 70 36 0 92 14 81 30 -8 94 12 -10 3 30 69 85 -17",
+        "output": "64"
+      }
+    ],
+    "startCode": [],
+    "referenceSolution": [
+      {
+        "language": "JavaScript",
+        "completeCode": "const nums = (s) => s.trim().split(/\\s+/).filter(Boolean).map(Number);\nconst lines = require('fs').readFileSync(0, 'utf8').split('\\n');\nconst solve = (L) => { const [n, p] = nums(L[0]); const a = nums(L[1]); return p < 0 ? -1 : a[p]; };\nconsole.log(solve(lines));\n"
+      }
+    ]
+  },
+  {
+    "title": "Merge K Sorted Chains",
+    "description": "You are given k sorted linked lists. Merge them into one sorted list and print it.\n\nInput format:\nLine 1: integer k.\nNext k lines: the length len of a list, followed by its len values in ascending order.\n\nOutput format:\nAll values in ascending order, separated by single spaces.\n\nConstraints:\n1 <= k <= 50, 1 <= len <= 1000.",
+    "difficulty": "hard",
+    "tags": "linkedList",
+    "visibleTestCases": [
+      {
+        "input": "3\n3 1 4 5\n3 1 3 4\n2 2 6",
+        "output": "1 1 2 3 4 4 5 6",
+        "explanation": "Repeatedly take the smallest head among all lists, or equivalently combine and sort all values. For this input the answer is 1 1 2 3 4 4 5 6."
+      },
+      {
+        "input": "2\n1 5\n1 2",
+        "output": "2 5",
+        "explanation": "Repeatedly take the smallest head among all lists, or equivalently combine and sort all values. For this input the answer is 2 5."
+      }
+    ],
+    "hiddenTestCases": [
+      {
+        "input": "1\n1 20",
+        "output": "20"
+      },
+      {
+        "input": "2\n2 -2 23\n1 26",
+        "output": "-2 23 26"
+      },
+      {
+        "input": "1\n2 -9 8",
+        "output": "-9 8"
+      },
+      {
+        "input": "5\n2 -5 20\n3 -3 1 23\n2 -3 22\n2 6 15\n1 15",
+        "output": "-5 -3 -3 1 6 15 15 20 22 23"
+      },
+      {
+        "input": "2\n4 -7 4 6 24\n4 -4 14 26 26",
+        "output": "-7 -4 4 6 14 24 26 26"
+      },
+      {
+        "input": "5\n3 6 11 15\n2 -4 21\n2 9 21\n5 1 2 5 18 23\n2 14 20",
+        "output": "-4 1 2 5 6 9 11 14 15 18 20 21 21 23"
+      },
+      {
+        "input": "2\n4 -8 8 13 25\n2 3 16",
+        "output": "-8 3 8 13 16 25"
+      },
+      {
+        "input": "2\n5 4 8 11 21 23\n4 -7 -3 1 19",
+        "output": "-7 -3 1 4 8 11 19 21 23"
+      }
+    ],
+    "startCode": [],
+    "referenceSolution": [
+      {
+        "language": "JavaScript",
+        "completeCode": "const nums = (s) => s.trim().split(/\\s+/).filter(Boolean).map(Number);\nconst lines = require('fs').readFileSync(0, 'utf8').split('\\n');\nconst solve = (L) => { const k = nums(L[0])[0]; let all = []; for (let i = 1; i <= k; i++) all = all.concat(nums(L[i]).slice(1)); return all.sort((x, y) => x - y).join(' '); };\nconsole.log(solve(lines));\n"
+      }
+    ]
+  },
+  {
+    "title": "Is The Chain A Palindrome",
+    "description": "Decide whether the values of a singly linked list read the same from head to tail and from tail to head. Print YES or NO.\n\nInput format:\nLine 1: integer n.\nLine 2: n values in list order.\n\nOutput format:\nYES or NO.\n\nConstraints:\n1 <= n <= 100000.",
+    "difficulty": "easy",
+    "tags": "linkedList",
+    "visibleTestCases": [
+      {
+        "input": "5\n1 2 3 2 1",
+        "output": "YES",
+        "explanation": "Compare the first half with the reversed second half. For this input the answer is YES."
+      },
+      {
+        "input": "4\n1 2 2 3",
+        "output": "NO",
+        "explanation": "Compare the first half with the reversed second half. For this input the answer is NO."
+      }
+    ],
+    "hiddenTestCases": [
+      {
+        "input": "1\n1",
+        "output": "YES"
+      },
+      {
+        "input": "2\n3 3",
+        "output": "YES"
+      },
+      {
+        "input": "3\n1 2 2",
+        "output": "NO"
+      },
+      {
+        "input": "5\n3 3 1 3 3",
+        "output": "YES"
+      },
+      {
+        "input": "8\n3 3 3 1 1 3 3 3",
+        "output": "YES"
+      },
+      {
+        "input": "14\n1 2 2 0 2 0 2 2 0 2 0 2 2 1",
+        "output": "YES"
+      },
+      {
+        "input": "30\n3 1 2 3 2 0 1 0 3 0 0 1 1 2 2 2 2 1 1 0 0 3 0 1 0 2 3 2 1 3",
+        "output": "YES"
+      },
+      {
+        "input": "70\n0 3 1 0 1 3 1 0 2 2 2 1 2 2 3 1 1 1 3 3 1 3 0 1 0 0 1 3 3 3 1 2 1 2 0 1 3 1 3 2 3 0 1 0 0 2 0 2 1 2 3 3 3 3 2 3 1 3 2 3 2 1 1 0 0 1 2 0 1 1",
+        "output": "NO"
+      }
+    ],
+    "startCode": [],
+    "referenceSolution": [
+      {
+        "language": "JavaScript",
+        "completeCode": "const nums = (s) => s.trim().split(/\\s+/).filter(Boolean).map(Number);\nconst lines = require('fs').readFileSync(0, 'utf8').split('\\n');\nconst solve = (L) => { const a = nums(L[1]); return a.join(',') === a.slice().reverse().join(',') ? 'YES' : 'NO'; };\nconsole.log(solve(lines));\n"
+      }
+    ]
+  },
+  {
+    "title": "Swap Adjacent Pairs",
+    "description": "Swap every two adjacent nodes of a singly linked list and print the result. If the list has odd length, the last node stays where it is.\n\nInput format:\nLine 1: integer n.\nLine 2: n values in list order.\n\nOutput format:\nThe new order of values, separated by single spaces.\n\nConstraints:\n1 <= n <= 100000.",
+    "difficulty": "medium",
+    "tags": "linkedList",
+    "visibleTestCases": [
+      {
+        "input": "4\n1 2 3 4",
+        "output": "2 1 4 3",
+        "explanation": "Walk through the list two nodes at a time and exchange each pair. For this input the answer is 2 1 4 3."
+      },
+      {
+        "input": "5\n1 2 3 4 5",
+        "output": "2 1 4 3 5",
+        "explanation": "Walk through the list two nodes at a time and exchange each pair. For this input the answer is 2 1 4 3 5."
+      }
+    ],
+    "hiddenTestCases": [
+      {
+        "input": "1\n9",
+        "output": "9"
+      },
+      {
+        "input": "2\n85 41",
+        "output": "41 85"
+      },
+      {
+        "input": "3\n63 -6 19",
+        "output": "-6 63 19"
+      },
+      {
+        "input": "5\n-9 37 42 23 43",
+        "output": "37 -9 23 42 43"
+      },
+      {
+        "input": "8\n-12 -8 42 -18 34 49 -1 7",
+        "output": "-8 -12 -18 42 49 34 7 -1"
+      },
+      {
+        "input": "14\n62 71 -15 -2 65 66 13 5 67 31 22 23 97 20",
+        "output": "71 62 -2 -15 66 65 5 13 31 67 23 22 20 97"
+      },
+      {
+        "input": "30\n-4 15 32 79 16 47 96 -17 56 37 4 51 94 53 -17 69 24 98 73 98 -10 28 34 29 41 2 9 -1 19 37",
+        "output": "15 -4 79 32 47 16 -17 96 37 56 51 4 53 94 69 -17 98 24 98 73 28 -10 29 34 2 41 -1 9 37 19"
+      },
+      {
+        "input": "70\n5 14 25 -20 98 -18 53 62 24 90 -8 42 53 70 10 52 -18 -20 25 -10 8 13 29 62 33 70 10 36 -17 -14 45 -10 84 14 88 27 8 26 60 76 71 25 33 31 40 45 81 12 -14 -6 94 82 67 3 -19 73 39 27 15 6 14 61 73 79 95 60 9 -15 40 19",
+        "output": "14 5 -20 25 -18 98 62 53 90 24 42 -8 70 53 52 10 -20 -18 -10 25 13 8 62 29 70 33 36 10 -14 -17 -10 45 14 84 27 88 26 8 76 60 25 71 31 33 45 40 12 81 -6 -14 82 94 3 67 73 -19 27 39 6 15 61 14 79 73 60 95 -15 9 19 40"
+      }
+    ],
+    "startCode": [],
+    "referenceSolution": [
+      {
+        "language": "JavaScript",
+        "completeCode": "const nums = (s) => s.trim().split(/\\s+/).filter(Boolean).map(Number);\nconst lines = require('fs').readFileSync(0, 'utf8').split('\\n');\nconst solve = (L) => { const a = nums(L[1]); for (let i = 0; i + 1 < a.length; i += 2) { const t = a[i]; a[i] = a[i + 1]; a[i + 1] = t; } return a.join(' '); };\nconsole.log(solve(lines));\n"
+      }
+    ]
+  },
+  {
+    "title": "Partition Around A Pivot",
+    "description": "Rearrange a singly linked list so all nodes with a value less than x come before all nodes with a value greater than or equal to x. Inside each group the original relative order must be kept.\n\nInput format:\nLine 1: two integers n and x.\nLine 2: n values in list order.\n\nOutput format:\nThe rearranged values, separated by single spaces.\n\nConstraints:\n1 <= n <= 100000.",
+    "difficulty": "medium",
+    "tags": "linkedList",
+    "visibleTestCases": [
+      {
+        "input": "6 3\n1 4 3 2 5 2",
+        "output": "1 2 2 4 3 5",
+        "explanation": "Build one list for the smaller values and one for the rest, then join them. For this input the answer is 1 2 2 4 3 5."
+      },
+      {
+        "input": "3 1\n5 6 7",
+        "output": "5 6 7",
+        "explanation": "Build one list for the smaller values and one for the rest, then join them. For this input the answer is 5 6 7."
+      }
+    ],
+    "hiddenTestCases": [
+      {
+        "input": "1 0\n7",
+        "output": "7"
+      },
+      {
+        "input": "2 4\n0 7",
+        "output": "0 7"
+      },
+      {
+        "input": "3 0\n0 6 6",
+        "output": "0 6 6"
+      },
+      {
+        "input": "5 5\n2 4 9 3 1",
+        "output": "2 4 3 1 9"
+      },
+      {
+        "input": "8 7\n5 6 6 3 9 6 0 9",
+        "output": "5 6 6 3 6 0 9 9"
+      },
+      {
+        "input": "14 0\n2 1 0 6 3 0 8 7 3 7 7 6 3 3",
+        "output": "2 1 0 6 3 0 8 7 3 7 7 6 3 3"
+      },
+      {
+        "input": "30 8\n7 0 0 1 1 5 5 4 6 5 6 8 1 7 6 1 6 6 8 3 1 3 5 4 4 4 3 7 1 2",
+        "output": "7 0 0 1 1 5 5 4 6 5 6 1 7 6 1 6 6 3 1 3 5 4 4 4 3 7 1 2 8 8"
+      },
+      {
+        "input": "70 8\n7 0 4 3 4 9 8 9 9 1 5 6 0 0 9 1 8 9 5 1 9 2 5 2 8 9 3 6 6 2 0 2 0 7 8 8 1 3 4 4 3 6 4 9 3 3 9 7 9 0 6 8 3 2 0 1 5 3 6 9 0 5 6 4 3 6 9 3 4 2",
+        "output": "7 0 4 3 4 1 5 6 0 0 1 5 1 2 5 2 3 6 6 2 0 2 0 7 1 3 4 4 3 6 4 3 3 7 0 6 3 2 0 1 5 3 6 0 5 6 4 3 6 3 4 2 9 8 9 9 9 8 9 9 8 9 8 8 9 9 9 8 9 9"
+      }
+    ],
+    "startCode": [],
+    "referenceSolution": [
+      {
+        "language": "JavaScript",
+        "completeCode": "const nums = (s) => s.trim().split(/\\s+/).filter(Boolean).map(Number);\nconst lines = require('fs').readFileSync(0, 'utf8').split('\\n');\nconst solve = (L) => { const [n, x] = nums(L[0]); const a = nums(L[1]); return a.filter((v) => v < x).concat(a.filter((v) => v >= x)).join(' '); };\nconsole.log(solve(lines));\n"
+      }
+    ]
+  },
+  {
+    "title": "Add Two Chains",
+    "description": "Two non-negative integers are stored as linked lists of digits, least significant digit first (342 is stored as 2 -> 4 -> 3). Add the numbers and print the sum in the same format.\n\nInput format:\nLine 1: the digits of the first number.\nLine 2: the digits of the second number.\n\nOutput format:\nThe digits of the sum, least significant first, separated by single spaces.\n\nConstraints:\n1 to 10000 digits per number, no leading zeros except for the number 0 itself.",
+    "difficulty": "medium",
+    "tags": "linkedList",
+    "visibleTestCases": [
+      {
+        "input": "2 4 3\n5 6 4",
+        "output": "7 0 8",
+        "explanation": "Add digit by digit, carrying 1 into the next position when a column reaches 10. For this input the answer is 7 0 8."
+      },
+      {
+        "input": "0\n0",
+        "output": "0",
+        "explanation": "Add digit by digit, carrying 1 into the next position when a column reaches 10. For this input the answer is 0."
+      }
+    ],
+    "hiddenTestCases": [
+      {
+        "input": "2\n7",
+        "output": "9"
+      },
+      {
+        "input": "5\n1",
+        "output": "6"
+      },
+      {
+        "input": "7 9 6\n5 8",
+        "output": "2 8 7"
+      },
+      {
+        "input": "4 8 1 7\n2 7 8 8 8",
+        "output": "6 5 0 6 9"
+      },
+      {
+        "input": "7 5 1 1 7 2\n8 6 4 0 7 1 9 9",
+        "output": "5 2 6 1 4 4 9 9"
+      },
+      {
+        "input": "4 6 2 3 4 5 4 2 2 9 9 4 4\n3 2 9 6 9 4 4 7 7 9",
+        "output": "7 8 1 0 4 0 9 9 9 8 0 5 4"
+      },
+      {
+        "input": "7 3 1 7 9 9 4 3 6 8 6 7 4 2 3 6 8 3 6 4 9 4 8 6 2 0 2 5 3\n0 6 6 8 9 1 8 6 9 7 7 8 8 1 3 1 7 3 5 9 6",
+        "output": "7 9 7 5 9 1 3 0 6 6 4 6 3 4 6 7 5 7 1 4 6 5 8 6 2 0 2 5 3"
+      },
+      {
+        "input": "1 4 1 4 7 2 7 0 6 9 3 8\n5 7 1 7 7 3 6 8 8 1 3 0 3 0 5 6 9 1 7 7 7 7 2 3 2 6 9 9 6 0 5 0 7 2 6 1 9 9 4 7 3 1 6 7",
+        "output": "6 1 3 1 5 6 3 9 4 1 7 8 3 0 5 6 9 1 7 7 7 7 2 3 2 6 9 9 6 0 5 0 7 2 6 1 9 9 4 7 3 1 6 7"
+      }
+    ],
+    "startCode": [],
+    "referenceSolution": [
+      {
+        "language": "JavaScript",
+        "completeCode": "const nums = (s) => s.trim().split(/\\s+/).filter(Boolean).map(Number);\nconst lines = require('fs').readFileSync(0, 'utf8').split('\\n');\nconst solve = (L) => { const a = nums(L[0]), b = nums(L[1]); const out = []; let c = 0, i = 0; const m = Math.max(a.length, b.length); while (i < m || c) { const s = (a[i] || 0) + (b[i] || 0) + c; out.push(s % 10); c = Math.floor(s / 10); i++; } return out.join(' '); };\nconsole.log(solve(lines));\n"
+      }
+    ]
+  },
+  {
+    "title": "Reverse In Groups Of K",
+    "description": "Reverse the nodes of a singly linked list in blocks of k. If fewer than k nodes remain at the end, leave them in their original order.\n\nInput format:\nLine 1: two integers n and k.\nLine 2: n values in list order.\n\nOutput format:\nThe new order of values, separated by single spaces.\n\nConstraints:\n1 <= k <= n <= 100000.",
+    "difficulty": "hard",
+    "tags": "linkedList",
+    "visibleTestCases": [
+      {
+        "input": "5 2\n1 2 3 4 5",
+        "output": "2 1 4 3 5",
+        "explanation": "Reverse each full block of k nodes in place and leave the incomplete tail block untouched. For this input the answer is 2 1 4 3 5."
+      },
+      {
+        "input": "6 3\n1 2 3 4 5 6",
+        "output": "3 2 1 6 5 4",
+        "explanation": "Reverse each full block of k nodes in place and leave the incomplete tail block untouched. For this input the answer is 3 2 1 6 5 4."
+      }
+    ],
+    "hiddenTestCases": [
+      {
+        "input": "1 1\n34",
+        "output": "34"
+      },
+      {
+        "input": "2 1\n6 76",
+        "output": "6 76"
+      },
+      {
+        "input": "3 2\n79 9 37",
+        "output": "9 79 37"
+      },
+      {
+        "input": "5 1\n70 43 -19 60 33",
+        "output": "70 43 -19 60 33"
+      },
+      {
+        "input": "8 8\n-10 10 56 0 76 45 76 70",
+        "output": "70 76 45 76 0 56 10 -10"
+      },
+      {
+        "input": "14 13\n58 94 45 40 88 43 28 62 52 47 78 49 2 51",
+        "output": "2 49 78 47 52 62 28 43 88 40 45 94 58 51"
+      },
+      {
+        "input": "30 11\n92 41 -4 65 0 -18 60 48 29 84 16 1 28 85 50 53 65 84 12 67 87 57 31 30 73 51 -16 69 19 6",
+        "output": "16 84 29 48 60 -18 0 65 -4 41 92 57 87 67 12 84 65 53 50 85 28 1 31 30 73 51 -16 69 19 6"
+      },
+      {
+        "input": "70 62\n95 23 4 -20 80 -14 -20 76 95 47 25 2 1 79 47 18 96 -17 50 -18 -5 68 -18 -17 43 73 -3 52 96 62 -10 84 16 25 -20 -5 66 -3 55 1 9 12 33 85 80 88 2 24 65 79 20 92 50 -2 73 87 23 -9 74 78 50 52 52 -15 96 53 73 34 9 73",
+        "output": "52 50 78 74 -9 23 87 73 -2 50 92 20 79 65 24 2 88 80 85 33 12 9 1 55 -3 66 -5 -20 25 16 84 -10 62 96 52 -3 73 43 -17 -18 68 -5 -18 50 -17 96 18 47 79 1 2 25 47 95 76 -20 -14 80 -20 4 23 95 52 -15 96 53 73 34 9 73"
+      }
+    ],
+    "startCode": [],
+    "referenceSolution": [
+      {
+        "language": "JavaScript",
+        "completeCode": "const nums = (s) => s.trim().split(/\\s+/).filter(Boolean).map(Number);\nconst lines = require('fs').readFileSync(0, 'utf8').split('\\n');\nconst solve = (L) => { const [n, k] = nums(L[0]); const a = nums(L[1]); const out = []; for (let i = 0; i < n; i += k) { const g = a.slice(i, i + k); if (g.length === k) g.reverse(); out.push(...g); } return out.join(' '); };\nconsole.log(solve(lines));\n"
+      }
+    ]
+  },
+  {
+    "title": "Remove Duplicates From Sorted Chain",
+    "description": "A sorted singly linked list may contain repeated values. Remove the repeats so each value appears once, and print the list.\n\nInput format:\nLine 1: integer n.\nLine 2: n values in non-decreasing order.\n\nOutput format:\nThe remaining values separated by single spaces.\n\nConstraints:\n1 <= n <= 100000.",
+    "difficulty": "easy",
+    "tags": "linkedList",
+    "visibleTestCases": [
+      {
+        "input": "5\n1 1 2 3 3",
+        "output": "1 2 3",
+        "explanation": "Equal values sit next to each other, so skip a node whenever it equals the previous kept one. For this input the answer is 1 2 3."
+      },
+      {
+        "input": "3\n7 7 7",
+        "output": "7",
+        "explanation": "Equal values sit next to each other, so skip a node whenever it equals the previous kept one. For this input the answer is 7."
+      }
+    ],
+    "hiddenTestCases": [
+      {
+        "input": "1\n2",
+        "output": "2"
+      },
+      {
+        "input": "2\n0 2",
+        "output": "0 2"
+      },
+      {
+        "input": "3\n0 1 2",
+        "output": "0 1 2"
+      },
+      {
+        "input": "5\n0 0 1 2 2",
+        "output": "0 1 2"
+      },
+      {
+        "input": "8\n0 1 2 3 3 4 4 4",
+        "output": "0 1 2 3 4"
+      },
+      {
+        "input": "14\n0 0 1 2 3 3 3 4 4 5 5 7 7 7",
+        "output": "0 1 2 3 4 5 7"
+      },
+      {
+        "input": "30\n0 1 2 2 3 3 6 6 6 6 7 8 9 9 9 10 10 10 10 10 11 11 12 13 13 14 14 15 15 15",
+        "output": "0 1 2 3 6 7 8 9 10 11 12 13 14 15"
+      },
+      {
+        "input": "70\n0 0 0 0 2 2 3 4 5 6 6 7 7 7 8 8 9 9 9 12 13 13 13 13 14 15 15 15 15 16 17 17 19 19 19 20 20 20 20 20 21 21 23 24 24 24 25 25 25 25 25 25 27 28 29 29 30 31 31 32 32 33 33 34 34 35 35 35 35 35",
+        "output": "0 2 3 4 5 6 7 8 9 12 13 14 15 16 17 19 20 21 23 24 25 27 28 29 30 31 32 33 34 35"
+      }
+    ],
+    "startCode": [],
+    "referenceSolution": [
+      {
+        "language": "JavaScript",
+        "completeCode": "const nums = (s) => s.trim().split(/\\s+/).filter(Boolean).map(Number);\nconst lines = require('fs').readFileSync(0, 'utf8').split('\\n');\nconst solve = (L) => [...new Set(nums(L[1]))].join(' ');\nconsole.log(solve(lines));\n"
+      }
+    ]
+  },
+  {
+    "title": "Odd Even Regroup",
+    "description": "Number the nodes of a singly linked list 1, 2, 3, ... from the head. Regroup the list so all nodes at odd positions come first, followed by all nodes at even positions. Relative order inside each group is kept.\n\nInput format:\nLine 1: integer n.\nLine 2: n values in list order.\n\nOutput format:\nThe regrouped values, separated by single spaces.\n\nConstraints:\n1 <= n <= 100000.",
+    "difficulty": "medium",
+    "tags": "linkedList",
+    "visibleTestCases": [
+      {
+        "input": "5\n1 2 3 4 5",
+        "output": "1 3 5 2 4",
+        "explanation": "Link the odd-position nodes together, link the even-position nodes together, then join the two chains. For this input the answer is 1 3 5 2 4."
+      },
+      {
+        "input": "7\n2 1 3 5 6 4 7",
+        "output": "2 3 6 7 1 5 4",
+        "explanation": "Link the odd-position nodes together, link the even-position nodes together, then join the two chains. For this input the answer is 2 3 6 7 1 5 4."
+      }
+    ],
+    "hiddenTestCases": [
+      {
+        "input": "1\n-15",
+        "output": "-15"
+      },
+      {
+        "input": "2\n23 2",
+        "output": "23 2"
+      },
+      {
+        "input": "3\n14 -12 29",
+        "output": "14 29 -12"
+      },
+      {
+        "input": "5\n72 47 79 58 76",
+        "output": "72 79 76 47 58"
+      },
+      {
+        "input": "8\n36 82 95 22 14 89 94 6",
+        "output": "36 95 14 94 82 22 89 6"
+      },
+      {
+        "input": "14\n7 83 98 -6 73 63 16 0 1 85 7 -13 27 19",
+        "output": "7 98 73 16 1 7 27 83 -6 63 0 85 -13 19"
+      },
+      {
+        "input": "30\n30 29 2 24 55 -15 -11 96 25 28 64 87 86 64 95 90 51 52 51 92 15 62 14 79 81 40 84 21 -17 55",
+        "output": "30 2 55 -11 25 64 86 95 51 51 15 14 81 84 -17 29 24 -15 96 28 87 64 90 52 92 62 79 40 21 55"
+      },
+      {
+        "input": "70\n-4 70 -1 41 -5 82 41 -8 -5 28 31 22 91 6 43 24 89 95 14 59 45 80 -18 33 96 94 21 47 27 49 90 83 96 78 19 55 90 67 -2 59 71 45 40 46 23 61 96 57 27 76 41 -4 57 53 85 50 93 89 17 85 78 38 73 53 44 46 97 1 -6 -7",
+        "output": "-4 -1 -5 41 -5 31 91 43 89 14 45 -18 96 21 27 90 96 19 90 -2 71 40 23 96 27 41 57 85 93 17 78 73 44 97 -6 70 41 82 -8 28 22 6 24 95 59 80 33 94 47 49 83 78 55 67 59 45 46 61 57 76 -4 53 50 89 85 38 53 46 1 -7"
+      }
+    ],
+    "startCode": [],
+    "referenceSolution": [
+      {
+        "language": "JavaScript",
+        "completeCode": "const nums = (s) => s.trim().split(/\\s+/).filter(Boolean).map(Number);\nconst lines = require('fs').readFileSync(0, 'utf8').split('\\n');\nconst solve = (L) => { const a = nums(L[1]); return a.filter((_, i) => i % 2 === 0).concat(a.filter((_, i) => i % 2 === 1)).join(' '); };\nconsole.log(solve(lines));\n"
+      }
+    ]
+  },
+  {
+    "title": "Shortest Way Through The Maze",
+    "description": "A maze is a grid with open cells (.), walls (#), one start (S) and one exit (E). You can move up, down, left or right into open cells. Find the fewest moves from S to E, or -1 if the exit cannot be reached.\n\nInput format:\nLine 1: two integers r and c.\nNext r lines: a string of c characters from . # S E.\n\nOutput format:\nOne integer.\n\nConstraints:\n1 <= r, c <= 300, exactly one S and one E.",
+    "difficulty": "medium",
+    "tags": "graph",
+    "visibleTestCases": [
+      {
+        "input": "3 4\nS..#\n.#..\n...E",
+        "output": "5",
+        "explanation": "Breadth-first search from S visits cells in order of distance. For this input the answer is 5."
+      },
+      {
+        "input": "1 3\nS#E",
+        "output": "-1",
+        "explanation": "Breadth-first search from S visits cells in order of distance. For this input the answer is -1."
+      }
+    ],
+    "hiddenTestCases": [
+      {
+        "input": "1 2\nES",
+        "output": "1"
+      },
+      {
+        "input": "1 2\nSE",
+        "output": "1"
+      },
+      {
+        "input": "3 2\nS.\n.#\nE.",
+        "output": "2"
+      },
+      {
+        "input": "2 1\nE\nS",
+        "output": "1"
+      },
+      {
+        "input": "2 5\n.#.SE\n...#.",
+        "output": "1"
+      },
+      {
+        "input": "4 2\n#S\n#.\n#.\n.E",
+        "output": "3"
+      },
+      {
+        "input": "8 7\n.#.....\n......#\n...#...\n...#...\n####.S.\n..E....\n...#...\n.......",
+        "output": "4"
+      },
+      {
+        "input": "4 8\n....#.##\n....#..#\n#.E..S#.\n..#....#",
+        "output": "3"
+      }
+    ],
+    "startCode": [],
+    "referenceSolution": [
+      {
+        "language": "JavaScript",
+        "completeCode": "const nums = (s) => s.trim().split(/\\s+/).filter(Boolean).map(Number);\nconst lines = require('fs').readFileSync(0, 'utf8').split('\\n');\nconst solve = (L) => { const [r, c] = nums(L[0]); const g = L.slice(1, 1 + r).map((s) => s.trim()); let s, e; for (let i = 0; i < r; i++) for (let j = 0; j < c; j++) { if (g[i][j] === 'S') s = [i, j]; if (g[i][j] === 'E') e = [i, j]; } const d = Array.from({ length: r }, () => Array(c).fill(-1)); d[s[0]][s[1]] = 0; const q = [s]; for (let h = 0; h < q.length; h++) { const [i, j] = q[h]; for (const [di, dj] of [[1, 0], [-1, 0], [0, 1], [0, -1]]) { const x = i + di, y = j + dj; if (x < 0 || y < 0 || x >= r || y >= c || g[x][y] === '#' || d[x][y] !== -1) continue; d[x][y] = d[i][j] + 1; q.push([x, y]); } } return d[e[0]][e[1]]; };\nconsole.log(solve(lines));\n"
+      }
+    ]
+  },
+  {
+    "title": "Connected Components Count",
+    "description": "An undirected graph has n nodes numbered 1 to n. Count its connected components (groups of nodes that can reach each other).\n\nInput format:\nLine 1: two integers n and m.\nNext m lines: two integers u and v, an edge between them.\n\nOutput format:\nOne integer.\n\nConstraints:\n1 <= n <= 100000, 0 <= m <= 200000.",
+    "difficulty": "easy",
+    "tags": "graph",
+    "visibleTestCases": [
+      {
+        "input": "5 3\n1 2\n2 3\n4 5",
+        "output": "2",
+        "explanation": "Every successful union of two separate groups reduces the component count by one. For this input the answer is 2."
+      },
+      {
+        "input": "4 0",
+        "output": "4",
+        "explanation": "Every successful union of two separate groups reduces the component count by one. For this input the answer is 4."
+      }
+    ],
+    "hiddenTestCases": [
+      {
+        "input": "1 0",
+        "output": "1"
+      },
+      {
+        "input": "2 1\n1 2",
+        "output": "1"
+      },
+      {
+        "input": "3 1\n1 2",
+        "output": "2"
+      },
+      {
+        "input": "5 3\n2 5\n4 2\n5 1",
+        "output": "2"
+      },
+      {
+        "input": "8 1\n6 7",
+        "output": "7"
+      },
+      {
+        "input": "14 7\n11 6\n6 7\n6 13\n14 3\n13 12\n7 14\n6 2",
+        "output": "7"
+      },
+      {
+        "input": "30 6\n14 25\n8 22\n30 23\n4 5\n28 10\n26 25",
+        "output": "24"
+      },
+      {
+        "input": "70 30\n70 57\n67 38\n35 46\n70 9\n56 58\n31 55\n19 67\n27 8\n60 18\n21 63\n13 59\n39 20\n70 3\n61 44\n26 30\n16 21\n35 48\n40 38\n1 66\n9 55\n10 30\n18 52\n21 28\n8 37\n55 6\n38 28\n4 28\n32 6\n14 3\n64 41",
+        "output": "40"
+      }
+    ],
+    "startCode": [],
+    "referenceSolution": [
+      {
+        "language": "JavaScript",
+        "completeCode": "const nums = (s) => s.trim().split(/\\s+/).filter(Boolean).map(Number);\nconst lines = require('fs').readFileSync(0, 'utf8').split('\\n');\nconst solve = (L) => { const [n, m] = nums(L[0]); const p = Array.from({ length: n + 1 }, (_, i) => i); const f = (x) => { while (p[x] !== x) { p[x] = p[p[x]]; x = p[x]; } return x; }; let c = n; for (let i = 1; i <= m; i++) { const [u, v] = nums(L[i]); const a = f(u), b = f(v); if (a !== b) { p[a] = b; c--; } } return c; };\nconsole.log(solve(lines));\n"
+      }
+    ]
+  },
+  {
+    "title": "Two Team Split",
+    "description": "Some pairs of people dislike each other. Can everyone be split into two teams so that no pair who dislike each other are on the same team? Print YES or NO. (Is the graph bipartite?)\n\nInput format:\nLine 1: two integers n and m.\nNext m lines: two integers u and v, a pair who dislike each other.\n\nOutput format:\nYES or NO.\n\nConstraints:\n1 <= n <= 100000, 0 <= m <= 200000, u != v.",
+    "difficulty": "medium",
+    "tags": "graph",
+    "visibleTestCases": [
+      {
+        "input": "4 4\n1 2\n2 3\n3 4\n4 1",
+        "output": "YES",
+        "explanation": "Colour nodes with BFS, alternating colours; a clash on an edge means an odd cycle exists. For this input the answer is YES."
+      },
+      {
+        "input": "3 3\n1 2\n2 3\n3 1",
+        "output": "NO",
+        "explanation": "Colour nodes with BFS, alternating colours; a clash on an edge means an odd cycle exists. For this input the answer is NO."
+      }
+    ],
+    "hiddenTestCases": [
+      {
+        "input": "1 0",
+        "output": "YES"
+      },
+      {
+        "input": "2 1\n2 1",
+        "output": "YES"
+      },
+      {
+        "input": "3 3\n3 2\n3 1\n1 2",
+        "output": "NO"
+      },
+      {
+        "input": "5 5\n4 5\n2 3\n2 3\n1 2\n3 5",
+        "output": "YES"
+      },
+      {
+        "input": "8 3\n4 3\n3 2\n8 1",
+        "output": "YES"
+      },
+      {
+        "input": "14 13\n8 4\n4 9\n10 12\n10 11\n2 1\n3 5\n10 5\n2 3\n3 12\n11 10\n4 2\n10 11\n4 5",
+        "output": "YES"
+      },
+      {
+        "input": "30 18\n12 30\n22 26\n26 23\n21 7\n29 21\n7 12\n12 10\n15 4\n29 26\n28 7\n28 4\n7 21\n7 10\n26 17\n15 22\n19 29\n15 16\n7 11",
+        "output": "NO"
+      },
+      {
+        "input": "70 35\n35 20\n8 33\n70 16\n16 12\n54 24\n69 22\n10 24\n15 30\n17 65\n40 62\n2 52\n30 68\n52 66\n42 52\n67 1\n10 36\n31 55\n65 54\n7 19\n42 36\n24 64\n20 55\n39 10\n58 38\n44 10\n70 4\n55 69\n68 24\n65 30\n16 13\n31 24\n61 11\n25 3\n60 26\n68 28",
+        "output": "NO"
+      }
+    ],
+    "startCode": [],
+    "referenceSolution": [
+      {
+        "language": "JavaScript",
+        "completeCode": "const nums = (s) => s.trim().split(/\\s+/).filter(Boolean).map(Number);\nconst lines = require('fs').readFileSync(0, 'utf8').split('\\n');\nconst solve = (L) => { const [n, m] = nums(L[0]); const adj = Array.from({ length: n + 1 }, () => []); for (let i = 1; i <= m; i++) { const [u, v] = nums(L[i]); adj[u].push(v); adj[v].push(u); } const col = Array(n + 1).fill(-1); for (let s = 1; s <= n; s++) { if (col[s] !== -1) continue; col[s] = 0; const q = [s]; for (let h = 0; h < q.length; h++) { const u = q[h]; for (const v of adj[u]) { if (col[v] === -1) { col[v] = 1 - col[u]; q.push(v); } else if (col[v] === col[u]) return 'NO'; } } } return 'YES'; };\nconsole.log(solve(lines));\n"
+      }
+    ]
+  },
+  {
+    "title": "Cycle In An Undirected Graph",
+    "description": "Decide whether an undirected graph contains a cycle. Print YES or NO.\n\nInput format:\nLine 1: two integers n and m.\nNext m lines: two integers u and v, an edge between them.\n\nOutput format:\nYES or NO.\n\nConstraints:\n1 <= n <= 100000, 0 <= m <= 200000, no self loops and no repeated edges.",
+    "difficulty": "medium",
+    "tags": "graph",
+    "visibleTestCases": [
+      {
+        "input": "3 3\n1 2\n2 3\n3 1",
+        "output": "YES",
+        "explanation": "An edge joining two nodes that are already connected closes a cycle. For this input the answer is YES."
+      },
+      {
+        "input": "4 3\n1 2\n2 3\n3 4",
+        "output": "NO",
+        "explanation": "An edge joining two nodes that are already connected closes a cycle. For this input the answer is NO."
+      }
+    ],
+    "hiddenTestCases": [
+      {
+        "input": "1 0",
+        "output": "NO"
+      },
+      {
+        "input": "2 0",
+        "output": "NO"
+      },
+      {
+        "input": "3 1\n1 2",
+        "output": "NO"
+      },
+      {
+        "input": "5 0",
+        "output": "NO"
+      },
+      {
+        "input": "8 2\n1 5\n3 4",
+        "output": "NO"
+      },
+      {
+        "input": "14 1\n10 4",
+        "output": "NO"
+      },
+      {
+        "input": "30 17\n24 20\n21 24\n29 3\n28 25\n9 26\n27 9\n3 8\n19 14\n21 4\n5 14\n25 21\n9 21\n24 16\n11 3\n10 23\n23 20\n12 7",
+        "output": "NO"
+      },
+      {
+        "input": "70 32\n40 15\n15 29\n31 61\n31 40\n37 47\n27 60\n41 44\n10 25\n61 33\n50 25\n36 25\n42 30\n17 70\n48 42\n36 48\n4 21\n1 32\n65 36\n50 31\n34 6\n23 26\n25 9\n57 37\n18 42\n16 7\n9 42\n30 31\n51 24\n9 63\n12 48\n35 70\n50 55",
+        "output": "YES"
+      }
+    ],
+    "startCode": [],
+    "referenceSolution": [
+      {
+        "language": "JavaScript",
+        "completeCode": "const nums = (s) => s.trim().split(/\\s+/).filter(Boolean).map(Number);\nconst lines = require('fs').readFileSync(0, 'utf8').split('\\n');\nconst solve = (L) => { const [n, m] = nums(L[0]); const p = Array.from({ length: n + 1 }, (_, i) => i); const f = (x) => { while (p[x] !== x) { p[x] = p[p[x]]; x = p[x]; } return x; }; for (let i = 1; i <= m; i++) { const [u, v] = nums(L[i]); const a = f(u), b = f(v); if (a === b) return 'YES'; p[a] = b; } return 'NO'; };\nconsole.log(solve(lines));\n"
+      }
+    ]
+  },
+  {
+    "title": "Smallest Valid Order",
+    "description": "There are n tasks numbered 1 to n. Each line \"u v\" means task u must be done before task v. Print an order that finishes every task and respects all rules. If several orders work, print the lexicographically smallest one (compare the first numbers, then the second, and so on). If the rules contradict each other, print -1.\n\nInput format:\nLine 1: two integers n and m.\nNext m lines: two integers u and v.\n\nOutput format:\nThe n task numbers separated by single spaces, or -1.\n\nConstraints:\n1 <= n <= 1000, 0 <= m <= 5000.",
+    "difficulty": "hard",
+    "tags": "graph",
+    "visibleTestCases": [
+      {
+        "input": "4 3\n1 2\n1 3\n3 4",
+        "output": "1 2 3 4",
+        "explanation": "Topological sort that always picks the smallest-numbered task with no unfinished prerequisites. For this input the answer is 1 2 3 4."
+      },
+      {
+        "input": "2 2\n1 2\n2 1",
+        "output": "-1",
+        "explanation": "Topological sort that always picks the smallest-numbered task with no unfinished prerequisites. For this input the answer is -1."
+      }
+    ],
+    "hiddenTestCases": [
+      {
+        "input": "1 0",
+        "output": "1"
+      },
+      {
+        "input": "2 2\n1 2\n1 2",
+        "output": "1 2"
+      },
+      {
+        "input": "3 6\n3 2\n3 2\n1 2\n1 2\n1 3\n1 2",
+        "output": "1 3 2"
+      },
+      {
+        "input": "5 4\n4 2\n4 2\n5 2\n2 4",
+        "output": "-1"
+      },
+      {
+        "input": "8 15\n7 1\n8 4\n6 8\n2 8\n8 4\n8 1\n6 8\n4 1\n5 3\n5 3\n2 8\n7 1\n3 4\n5 8\n7 1",
+        "output": "2 5 3 6 7 8 4 1"
+      },
+      {
+        "input": "14 15\n5 9\n14 11\n1 10\n3 10\n5 8\n11 8\n5 13\n3 10\n8 2\n10 2\n14 5\n8 2\n10 2\n7 10\n3 10",
+        "output": "1 3 4 6 7 10 12 14 5 9 11 8 2 13"
+      },
+      {
+        "input": "30 33\n4 30\n11 8\n8 6\n11 7\n9 30\n21 16\n30 1\n15 2\n29 13\n17 10\n11 23\n6 13\n27 14\n29 13\n24 21\n11 21\n12 21\n30 29\n21 23\n19 10\n6 14\n3 24\n4 19\n17 28\n5 23\n15 2\n24 29\n21 14\n14 10\n22 26\n29 13\n24 30\n30 4",
+        "output": "-1"
+      },
+      {
+        "input": "40 1\n35 31",
+        "output": "1 2 3 4 5 6 7 8 9 10 11 12 13 14 15 16 17 18 19 20 21 22 23 24 25 26 27 28 29 30 32 33 34 35 31 36 37 38 39 40"
+      }
+    ],
+    "startCode": [],
+    "referenceSolution": [
+      {
+        "language": "JavaScript",
+        "completeCode": "const nums = (s) => s.trim().split(/\\s+/).filter(Boolean).map(Number);\nconst lines = require('fs').readFileSync(0, 'utf8').split('\\n');\nconst solve = (L) => { const [n, m] = nums(L[0]); const adj = Array.from({ length: n + 1 }, () => []); const deg = Array(n + 1).fill(0); for (let i = 1; i <= m; i++) { const [u, v] = nums(L[i]); adj[u].push(v); deg[v]++; } const done = Array(n + 1).fill(false); const out = []; for (let t = 0; t < n; t++) { let pick = -1; for (let v = 1; v <= n; v++) if (!done[v] && deg[v] === 0) { pick = v; break; } if (pick === -1) return -1; done[pick] = true; out.push(pick); for (const w of adj[pick]) deg[w]--; } return out.join(' '); };\nconsole.log(solve(lines));\n"
+      }
+    ]
+  },
+  {
+    "title": "Shortest Distances From Node 1",
+    "description": "A weighted undirected graph has n nodes numbered 1 to n. Find the shortest distance from node 1 to every node. Print -1 for nodes that cannot be reached.\n\nInput format:\nLine 1: two integers n and m.\nNext m lines: u, v and w, an edge between u and v of length w.\n\nOutput format:\nn integers separated by single spaces (distance to node 1, 2, ..., n).\n\nConstraints:\n1 <= n <= 1000, 0 <= m <= 5000, 1 <= w <= 1000.",
+    "difficulty": "medium",
+    "tags": "graph",
+    "visibleTestCases": [
+      {
+        "input": "4 4\n1 2 1\n2 3 2\n1 3 5\n3 4 1",
+        "output": "0 1 3 4",
+        "explanation": "Dijkstra: repeatedly finalise the closest unfinished node and relax its edges. For this input the answer is 0 1 3 4."
+      },
+      {
+        "input": "3 1\n1 2 4",
+        "output": "0 4 -1",
+        "explanation": "Dijkstra: repeatedly finalise the closest unfinished node and relax its edges. For this input the answer is 0 4 -1."
+      }
+    ],
+    "hiddenTestCases": [
+      {
+        "input": "1 0",
+        "output": "0"
+      },
+      {
+        "input": "2 1\n1 2 13",
+        "output": "0 13"
+      },
+      {
+        "input": "3 5\n2 3 2\n3 2 12\n3 2 19\n2 3 11\n1 3 20",
+        "output": "0 22 20"
+      },
+      {
+        "input": "5 8\n3 4 4\n1 5 19\n1 5 3\n1 3 4\n2 3 10\n4 2 3\n2 1 6\n5 2 5",
+        "output": "0 6 4 8 3"
+      },
+      {
+        "input": "8 14\n4 6 20\n2 1 16\n2 1 11\n1 7 16\n4 2 18\n2 5 16\n8 7 10\n3 2 8\n2 8 4\n3 4 10\n6 4 2\n6 3 14\n3 5 2\n2 3 18",
+        "output": "0 11 19 29 21 31 16 15"
+      },
+      {
+        "input": "14 3\n10 3 19\n2 10 1\n1 7 2",
+        "output": "0 -1 -1 -1 -1 -1 2 -1 -1 -1 -1 -1 -1 -1"
+      },
+      {
+        "input": "30 60\n3 16 3\n12 20 3\n20 10 2\n4 16 6\n20 14 3\n12 5 19\n9 20 15\n30 17 2\n29 15 5\n14 1 12\n7 19 16\n23 20 4\n8 25 7\n28 1 10\n14 18 10\n30 9 12\n18 28 11\n11 16 8\n25 23 10\n12 26 3\n15 18 8\n22 6 4\n5 3 17\n26 6 1\n14 18 3\n18 6 8\n26 18 5\n14 5 10\n28 21 18\n29 28 5\n28 16 20\n28 1 13\n28 18 19\n14 3 7\n18 24 14\n9 4 18\n24 3 6\n26 27 15\n18 23 20\n5 24 12\n2 9 19\n13 2 19\n10 6 18\n23 25 17\n6 14 8\n4 15 8\n21 24 17\n18 11 4\n19 12 2\n8 27 1\n14 23 16\n23 26 5\n25 27 12\n24 13 2\n2 8 19\n1 8 9\n14 3 1\n27 7 1\n23 3 8\n25 1 10",
+        "output": "0 28 13 22 22 20 11 9 30 17 19 18 21 12 20 16 44 15 20 15 28 24 19 19 10 20 10 10 15 42"
+      },
+      {
+        "input": "70 118\n38 24 20\n6 9 7\n70 34 12\n9 35 11\n9 64 16\n5 1 8\n5 10 19\n44 48 2\n8 4 10\n6 11 14\n55 50 6\n57 19 9\n20 46 16\n18 15 7\n38 60 17\n24 8 16\n69 25 6\n19 33 13\n33 31 3\n15 35 13\n9 54 17\n46 6 9\n56 59 2\n41 67 5\n43 60 3\n46 7 3\n19 55 8\n33 17 15\n52 25 10\n11 17 4\n15 28 4\n67 64 19\n51 9 17\n55 18 2\n62 49 16\n59 53 3\n11 64 3\n62 31 13\n36 40 11\n40 68 10\n19 43 4\n50 23 9\n32 65 8\n31 5 7\n13 55 7\n10 37 3\n9 15 13\n17 14 6\n21 55 5\n61 63 11\n2 46 9\n20 34 1\n2 8 10\n59 65 10\n25 61 16\n37 54 16\n17 67 20\n31 69 13\n9 7 1\n68 33 12\n10 46 8\n28 24 12\n69 40 8\n27 46 18\n7 27 6\n66 51 13\n14 18 9\n62 17 9\n22 37 15\n55 66 6\n61 28 7\n28 63 5\n35 39 4\n60 19 15\n38 22 13\n33 51 20\n31 6 11\n31 3 7\n28 63 5\n38 17 6\n52 64 19\n12 3 11\n26 35 11\n32 58 4\n35 47 13\n17 12 14\n25 36 8\n62 28 16\n29 34 1\n17 6 11\n44 29 20\n2 38 18\n40 53 3\n13 2 9\n46 31 4\n7 70 13\n47 45 20\n42 40 7\n4 6 14\n69 19 8\n38 35 13\n56 40 2\n5 28 11\n32 22 18\n33 34 15\n5 23 5\n8 3 4\n56 40 6\n51 61 17\n24 26 12\n59 46 11\n57 60 4\n50 62 20\n40 68 13\n28 19 18\n29 20 3\n63 15 12\n68 58 20",
+        "output": "0 28 22 36 8 26 22 26 23 27 37 33 35 39 23 -1 33 30 31 34 33 45 13 31 34 43 28 19 34 -1 15 48 18 33 34 42 30 39 38 34 58 41 35 54 67 19 47 56 44 22 38 44 33 40 28 32 40 50 30 38 26 28 24 39 40 34 53 30 28 35"
+      }
+    ],
+    "startCode": [],
+    "referenceSolution": [
+      {
+        "language": "JavaScript",
+        "completeCode": "const nums = (s) => s.trim().split(/\\s+/).filter(Boolean).map(Number);\nconst lines = require('fs').readFileSync(0, 'utf8').split('\\n');\nconst solve = (L) => { const [n, m] = nums(L[0]); const adj = Array.from({ length: n + 1 }, () => []); for (let i = 1; i <= m; i++) { const [u, v, w] = nums(L[i]); adj[u].push([v, w]); adj[v].push([u, w]); } const d = Array(n + 1).fill(Infinity); const done = Array(n + 1).fill(false); d[1] = 0; for (let t = 0; t < n; t++) { let u = -1; for (let v = 1; v <= n; v++) if (!done[v] && d[v] < Infinity && (u === -1 || d[v] < d[u])) u = v; if (u === -1) break; done[u] = true; for (const [v, w] of adj[u]) if (d[u] + w < d[v]) d[v] = d[u] + w; } return d.slice(1).map((x) => (x === Infinity ? -1 : x)).join(' '); };\nconsole.log(solve(lines));\n"
+      }
+    ]
+  },
+  {
+    "title": "Rotting Oranges",
+    "description": "A grid holds 0 (empty), 1 (fresh orange) and 2 (rotten orange). Every minute, each fresh orange next to a rotten one (up, down, left or right) becomes rotten. Find the minutes until no fresh orange remains, or -1 if some can never rot. If there are no fresh oranges, the answer is 0.\n\nInput format:\nLine 1: two integers r and c.\nNext r lines: c integers each (0, 1 or 2).\n\nOutput format:\nOne integer.\n\nConstraints:\n1 <= r, c <= 300.",
+    "difficulty": "medium",
+    "tags": "graph",
+    "visibleTestCases": [
+      {
+        "input": "3 3\n2 1 1\n1 1 0\n0 1 1",
+        "output": "4",
+        "explanation": "Multi-source BFS from every rotten orange, one level per minute. For this input the answer is 4."
+      },
+      {
+        "input": "1 2\n0 1",
+        "output": "-1",
+        "explanation": "Multi-source BFS from every rotten orange, one level per minute. For this input the answer is -1."
+      }
+    ],
+    "hiddenTestCases": [
+      {
+        "input": "1 1\n0",
+        "output": "0"
+      },
+      {
+        "input": "1 1\n1",
+        "output": "-1"
+      },
+      {
+        "input": "3 3\n2 1 1\n1 1 1\n0 1 0",
+        "output": "3"
+      },
+      {
+        "input": "1 3\n1 1 1",
+        "output": "-1"
+      },
+      {
+        "input": "2 4\n1 2 0 0\n2 0 1 1",
+        "output": "-1"
+      },
+      {
+        "input": "6 8\n1 1 1 1 1 1 1 1\n2 1 2 2 1 1 0 1\n1 2 1 0 1 1 1 1\n2 1 0 1 1 0 2 2\n2 1 0 2 1 2 1 1\n1 1 0 1 2 0 0 0",
+        "output": "4"
+      },
+      {
+        "input": "7 5\n1 0 1 1 1\n1 0 1 1 2\n2 1 1 1 1\n2 0 1 1 1\n1 1 1 1 1\n0 1 0 0 1\n2 0 0 1 0",
+        "output": "-1"
+      },
+      {
+        "input": "1 5\n1 2 1 1 1",
+        "output": "3"
+      }
+    ],
+    "startCode": [],
+    "referenceSolution": [
+      {
+        "language": "JavaScript",
+        "completeCode": "const nums = (s) => s.trim().split(/\\s+/).filter(Boolean).map(Number);\nconst lines = require('fs').readFileSync(0, 'utf8').split('\\n');\nconst solve = (L) => { const [r, c] = nums(L[0]); const g = []; for (let i = 1; i <= r; i++) g.push(nums(L[i])); let q = [], fresh = 0; for (let i = 0; i < r; i++) for (let j = 0; j < c; j++) { if (g[i][j] === 2) q.push([i, j]); else if (g[i][j] === 1) fresh++; } let t = 0; while (q.length && fresh > 0) { const nx = []; for (const [i, j] of q) for (const [di, dj] of [[1, 0], [-1, 0], [0, 1], [0, -1]]) { const x = i + di, y = j + dj; if (x >= 0 && y >= 0 && x < r && y < c && g[x][y] === 1) { g[x][y] = 2; fresh--; nx.push([x, y]); } } q = nx; t++; } return fresh > 0 ? -1 : t; };\nconsole.log(solve(lines));\n"
+      }
+    ]
+  },
+  {
+    "title": "Largest Island Area",
+    "description": "A map is a grid of 0s (water) and 1s (land). Land cells that touch horizontally or vertically form an island. Find the number of cells in the largest island, or 0 if there is no land.\n\nInput format:\nLine 1: two integers r and c.\nNext r lines: a string of c characters, each 0 or 1 (no spaces).\n\nOutput format:\nOne integer.\n\nConstraints:\n1 <= r, c <= 300.",
+    "difficulty": "medium",
+    "tags": "graph",
+    "visibleTestCases": [
+      {
+        "input": "4 5\n11000\n11000\n00100\n00011",
+        "output": "4",
+        "explanation": "Flood-fill each unvisited land cell and keep the biggest cell count seen. For this input the answer is 4."
+      },
+      {
+        "input": "2 2\n00\n00",
+        "output": "0",
+        "explanation": "Flood-fill each unvisited land cell and keep the biggest cell count seen. For this input the answer is 0."
+      }
+    ],
+    "hiddenTestCases": [
+      {
+        "input": "1 1\n0",
+        "output": "0"
+      },
+      {
+        "input": "1 2\n10",
+        "output": "1"
+      },
+      {
+        "input": "2 1\n0\n0",
+        "output": "0"
+      },
+      {
+        "input": "3 1\n0\n0\n0",
+        "output": "0"
+      },
+      {
+        "input": "5 5\n00000\n10001\n11100\n00011\n10100",
+        "output": "4"
+      },
+      {
+        "input": "3 5\n11011\n01111\n11000",
+        "output": "10"
+      },
+      {
+        "input": "8 1\n1\n0\n0\n1\n0\n1\n0\n0",
+        "output": "1"
+      },
+      {
+        "input": "3 2\n01\n00\n10",
+        "output": "1"
+      }
+    ],
+    "startCode": [],
+    "referenceSolution": [
+      {
+        "language": "JavaScript",
+        "completeCode": "const nums = (s) => s.trim().split(/\\s+/).filter(Boolean).map(Number);\nconst lines = require('fs').readFileSync(0, 'utf8').split('\\n');\nconst solve = (L) => { const [r, c] = nums(L[0]); const g = L.slice(1, 1 + r).map((s) => s.trim()); const seen = Array.from({ length: r }, () => Array(c).fill(false)); let best = 0; for (let i = 0; i < r; i++) for (let j = 0; j < c; j++) { if (g[i][j] !== '1' || seen[i][j]) continue; seen[i][j] = true; const st = [[i, j]]; let a = 0; while (st.length) { const [x, y] = st.pop(); a++; for (const [dx, dy] of [[1, 0], [-1, 0], [0, 1], [0, -1]]) { const u = x + dx, v = y + dy; if (u >= 0 && v >= 0 && u < r && v < c && g[u][v] === '1' && !seen[u][v]) { seen[u][v] = true; st.push([u, v]); } } } best = Math.max(best, a); } return best; };\nconsole.log(solve(lines));\n"
+      }
+    ]
+  },
+  {
+    "title": "Cheapest Network",
+    "description": "A weighted undirected graph is connected. Choose some edges so that every node can reach every other node and the total weight is as small as possible. Print that total weight (the weight of a minimum spanning tree).\n\nInput format:\nLine 1: two integers n and m.\nNext m lines: u, v and w, an edge between u and v of weight w.\n\nOutput format:\nOne integer.\n\nConstraints:\n1 <= n <= 100000, n - 1 <= m <= 200000, 1 <= w <= 1000000, the graph is connected.",
+    "difficulty": "medium",
+    "tags": "graph",
+    "visibleTestCases": [
+      {
+        "input": "4 5\n1 2 1\n2 3 2\n3 4 3\n1 4 4\n1 3 5",
+        "output": "6",
+        "explanation": "Kruskal: take edges from lightest to heaviest, skipping any that join nodes already connected. For this input the answer is 6."
+      },
+      {
+        "input": "2 1\n1 2 9",
+        "output": "9",
+        "explanation": "Kruskal: take edges from lightest to heaviest, skipping any that join nodes already connected. For this input the answer is 9."
+      }
+    ],
+    "hiddenTestCases": [
+      {
+        "input": "1 0",
+        "output": "0"
+      },
+      {
+        "input": "2 1\n1 2 6",
+        "output": "6"
+      },
+      {
+        "input": "3 2\n1 3 28\n1 2 2",
+        "output": "30"
+      },
+      {
+        "input": "5 6\n2 3 2\n3 4 17\n1 5 16\n5 2 8\n1 2 14\n1 4 4",
+        "output": "28"
+      },
+      {
+        "input": "8 8\n1 3 25\n4 6 18\n2 5 19\n6 8 16\n2 3 12\n1 2 28\n2 7 4\n1 4 29",
+        "output": "123"
+      },
+      {
+        "input": "14 14\n2 9 15\n2 4 26\n1 3 7\n1 2 14\n2 8 4\n1 6 14\n7 14 13\n10 11 11\n6 7 12\n1 13 15\n8 4 19\n8 12 28\n7 10 26\n2 5 10",
+        "output": "188"
+      },
+      {
+        "input": "30 55\n3 5 23\n16 8 25\n2 8 22\n29 27 23\n3 4 16\n30 9 13\n17 5 11\n2 5 11\n1 28 19\n4 7 11\n2 20 11\n20 26 27\n8 12 16\n1 2 1\n3 8 15\n8 15 3\n11 17 18\n7 18 10\n13 16 17\n11 15 6\n30 21 10\n21 26 28\n3 9 27\n23 6 6\n1 6 1\n9 17 10\n6 22 3\n15 23 27\n17 19 30\n22 29 13\n5 27 26\n26 29 7\n2 3 12\n14 16 13\n29 24 3\n9 11 13\n29 1 9\n22 24 16\n11 26 13\n2 13 11\n8 21 10\n8 30 22\n12 28 12\n2 24 7\n25 23 23\n20 10 15\n4 18 26\n17 10 3\n11 16 28\n13 25 22\n2 10 24\n11 26 23\n18 24 1\n27 14 26\n7 14 18",
+        "output": "294"
+      },
+      {
+        "input": "70 87\n8 38 19\n35 63 23\n27 7 10\n50 62 13\n66 39 4\n10 18 10\n28 40 13\n25 2 23\n25 48 22\n17 57 9\n19 67 30\n15 42 17\n5 8 28\n30 32 4\n70 60 22\n60 9 2\n1 10 7\n51 64 26\n26 53 18\n47 58 9\n1 4 17\n1 33 6\n34 39 9\n23 47 18\n2 69 5\n6 14 15\n23 70 23\n2 3 12\n25 55 23\n41 44 10\n5 25 6\n15 21 2\n3 5 5\n6 50 22\n6 68 13\n11 63 20\n49 54 30\n2 7 17\n26 28 14\n4 27 3\n6 16 11\n6 11 2\n12 20 8\n10 22 18\n7 51 23\n44 60 23\n37 50 4\n13 19 5\n5 9 8\n7 23 1\n19 31 22\n19 59 20\n43 52 5\n63 19 8\n49 60 21\n34 3 9\n20 43 8\n54 29 23\n4 6 7\n27 35 28\n21 29 4\n20 65 25\n12 43 17\n11 61 3\n22 41 26\n44 46 9\n10 12 20\n33 13 15\n52 7 16\n9 36 26\n12 30 3\n14 37 14\n14 52 10\n1 2 27\n21 24 13\n12 13 20\n13 52 14\n42 49 18\n45 66 3\n19 34 7\n48 56 5\n34 61 23\n1 15 24\n10 17 24\n41 45 3\n70 1 9\n7 26 25",
+        "output": "838"
+      }
+    ],
+    "startCode": [],
+    "referenceSolution": [
+      {
+        "language": "JavaScript",
+        "completeCode": "const nums = (s) => s.trim().split(/\\s+/).filter(Boolean).map(Number);\nconst lines = require('fs').readFileSync(0, 'utf8').split('\\n');\nconst solve = (L) => { const [n, m] = nums(L[0]); const e = []; for (let i = 1; i <= m; i++) e.push(nums(L[i])); e.sort((a, b) => a[2] - b[2]); const p = Array.from({ length: n + 1 }, (_, i) => i); const f = (x) => { while (p[x] !== x) { p[x] = p[p[x]]; x = p[x]; } return x; }; let t = 0; for (const [u, v, w] of e) { const a = f(u), b = f(v); if (a !== b) { p[a] = b; t += w; } } return t; };\nconsole.log(solve(lines));\n"
+      }
+    ]
+  },
+  {
+    "title": "Minimum Knight Moves",
+    "description": "A knight stands on an n x n chessboard. A knight move goes two squares in one direction and one square sideways. Find the fewest moves from the start square to the target square, or -1 if the target cannot be reached. Squares are 0-indexed as (row, column).\n\nInput format:\nLine 1: integer n.\nLine 2: four integers sr sc tr tc, the start and target squares.\n\nOutput format:\nOne integer.\n\nConstraints:\n1 <= n <= 300.",
+    "difficulty": "medium",
+    "tags": "graph",
+    "visibleTestCases": [
+      {
+        "input": "8\n0 0 7 7",
+        "output": "6",
+        "explanation": "Breadth-first search over squares, using the eight knight moves as edges. For this input the answer is 6."
+      },
+      {
+        "input": "3\n0 0 1 1",
+        "output": "-1",
+        "explanation": "Breadth-first search over squares, using the eight knight moves as edges. For this input the answer is -1."
+      }
+    ],
+    "hiddenTestCases": [
+      {
+        "input": "1\n0 0 0 0",
+        "output": "0"
+      },
+      {
+        "input": "2\n0 0 0 0",
+        "output": "0"
+      },
+      {
+        "input": "3\n0 2 2 0",
+        "output": "4"
+      },
+      {
+        "input": "3\n0 0 0 0",
+        "output": "0"
+      },
+      {
+        "input": "2\n1 0 0 1",
+        "output": "-1"
+      },
+      {
+        "input": "6\n0 3 2 3",
+        "output": "2"
+      },
+      {
+        "input": "2\n0 1 0 0",
+        "output": "-1"
+      },
+      {
+        "input": "5\n2 1 2 2",
+        "output": "3"
+      }
+    ],
+    "startCode": [],
+    "referenceSolution": [
+      {
+        "language": "JavaScript",
+        "completeCode": "const nums = (s) => s.trim().split(/\\s+/).filter(Boolean).map(Number);\nconst lines = require('fs').readFileSync(0, 'utf8').split('\\n');\nconst solve = (L) => { const n = nums(L[0])[0]; const [sr, sc, tr, tc] = nums(L[1]); const d = Array.from({ length: n }, () => Array(n).fill(-1)); d[sr][sc] = 0; const q = [[sr, sc]]; for (let h = 0; h < q.length; h++) { const [i, j] = q[h]; for (const [di, dj] of [[1, 2], [2, 1], [-1, 2], [-2, 1], [1, -2], [2, -1], [-1, -2], [-2, -1]]) { const x = i + di, y = j + dj; if (x < 0 || y < 0 || x >= n || y >= n || d[x][y] !== -1) continue; d[x][y] = d[i][j] + 1; q.push([x, y]); } } return d[tr][tc]; };\nconsole.log(solve(lines));\n"
+      }
+    ]
+  },
+  {
+    "title": "Reachable From Node 1",
+    "description": "A directed graph has n nodes numbered 1 to n. Each line \"u v\" is an edge from u to v. Count how many nodes can be reached by following edges starting from node 1 (node 1 itself counts).\n\nInput format:\nLine 1: two integers n and m.\nNext m lines: two integers u and v.\n\nOutput format:\nOne integer.\n\nConstraints:\n1 <= n <= 100000, 0 <= m <= 200000.",
+    "difficulty": "easy",
+    "tags": "graph",
+    "visibleTestCases": [
+      {
+        "input": "5 4\n1 2\n2 3\n4 5\n3 1",
+        "output": "3",
+        "explanation": "Run a BFS or DFS from node 1 following edge directions and count visited nodes. For this input the answer is 3."
+      },
+      {
+        "input": "3 0",
+        "output": "1",
+        "explanation": "Run a BFS or DFS from node 1 following edge directions and count visited nodes. For this input the answer is 1."
+      }
+    ],
+    "hiddenTestCases": [
+      {
+        "input": "1 0",
+        "output": "1"
+      },
+      {
+        "input": "2 4\n2 1\n2 1\n2 1\n1 2",
+        "output": "2"
+      },
+      {
+        "input": "3 6\n3 1\n1 3\n1 3\n1 3\n2 3\n1 2",
+        "output": "3"
+      },
+      {
+        "input": "5 9\n3 2\n2 3\n1 3\n5 2\n3 5\n1 4\n1 4\n1 3\n2 5",
+        "output": "5"
+      },
+      {
+        "input": "8 1\n1 5",
+        "output": "2"
+      },
+      {
+        "input": "14 2\n11 12\n7 4",
+        "output": "1"
+      },
+      {
+        "input": "30 56\n3 24\n26 11\n1 12\n5 1\n26 20\n3 13\n16 28\n1 30\n7 21\n19 2\n7 11\n22 2\n1 17\n22 19\n6 17\n11 21\n9 22\n3 8\n24 22\n5 23\n7 5\n8 24\n7 10\n12 6\n23 18\n25 5\n22 11\n14 21\n20 19\n15 11\n30 21\n20 17\n9 8\n18 30\n3 13\n17 3\n8 2\n2 27\n17 12\n22 6\n14 3\n1 19\n4 28\n26 7\n14 30\n18 20\n23 29\n27 15\n15 17\n6 14\n14 23\n22 23\n30 15\n19 9\n24 25\n9 18",
+        "output": "24"
+      },
+      {
+        "input": "70 30\n13 64\n62 25\n43 34\n5 56\n68 51\n30 14\n58 64\n4 64\n26 14\n21 20\n3 22\n16 31\n8 33\n25 30\n25 42\n42 36\n65 56\n7 27\n18 56\n68 29\n40 50\n1 37\n63 35\n23 57\n59 65\n63 15\n36 50\n44 12\n23 49\n37 59",
+        "output": "5"
+      }
+    ],
+    "startCode": [],
+    "referenceSolution": [
+      {
+        "language": "JavaScript",
+        "completeCode": "const nums = (s) => s.trim().split(/\\s+/).filter(Boolean).map(Number);\nconst lines = require('fs').readFileSync(0, 'utf8').split('\\n');\nconst solve = (L) => { const [n, m] = nums(L[0]); const adj = Array.from({ length: n + 1 }, () => []); for (let i = 1; i <= m; i++) { const [u, v] = nums(L[i]); adj[u].push(v); } const seen = Array(n + 1).fill(false); seen[1] = true; const q = [1]; for (let h = 0; h < q.length; h++) for (const v of adj[q[h]]) if (!seen[v]) { seen[v] = true; q.push(v); } return q.length; };\nconsole.log(solve(lines));\n"
+      }
+    ]
+  }
+]

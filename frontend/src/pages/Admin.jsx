@@ -49,10 +49,10 @@ function Admin() {
       <div className="container mx-auto px-4 py-8">
         {/* Header */}
         <div className="text-center mb-12">
-          <h1 className="text-4xl font-bold text-base-content mb-4">
+          <h1 className="text-xl font-semibold text-base-content mb-3">
             Admin Panel
           </h1>
-          <p className="text-base-content/70 text-lg">
+          <p className="text-base-content/70 text-sm">
             Manage coding problems on your platform
           </p>
         </div>
@@ -73,7 +73,7 @@ function Admin() {
                   </div>
                   
                   {/* Title */}
-                  <h2 className="card-title text-xl mb-2">
+                  <h2 className="card-title text-base mb-2">
                     {option.title}
                   </h2>
                   

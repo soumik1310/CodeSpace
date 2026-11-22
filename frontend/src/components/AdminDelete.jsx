@@ -61,7 +61,7 @@ const AdminDelete = () => {
   return (
     <div className="container mx-auto p-4">
       <div className="flex justify-between items-center mb-6">
-        <h1 className="text-3xl font-bold">Delete Problems</h1>
+        <h1 className="text-xl font-semibold">Delete Problems</h1>
       </div>
 
       <div className="overflow-x-auto">
