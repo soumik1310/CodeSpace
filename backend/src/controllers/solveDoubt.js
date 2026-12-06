@@ -6,16 +6,18 @@ const MAX_HISTORY = 20; // keep requests small and cheap
 
 // The frontend stores chat as { role: 'user' | 'model', parts: [{ text }] }.
 // Groq (OpenAI-compatible) wants { role: 'user' | 'assistant', content }.
-const toGroqMessages = (messages) =>
-  messages
-    .slice(-MAX_HISTORY)
-    .map((m) => ({
-      role: m.role === "model" || m.role === "assistant" ? "assistant" : "user",
-      content: Array.isArray(m.parts)
-        ? m.parts.map((p) => p?.text || "").join("")
-        : String(m.content || ""),
-    }))
-    .filter((m) => m.content.trim());
+const toGroqMessages = (messages) => {
+  const result = [];
+
+  for (const m of messages.slice(-MAX_HISTORY)) {
+    result.push({
+      role: m.role === "model" ? "assistant" : "user",
+      content: m.parts[0].text,
+    });
+  }
+
+  return result;
+};
 
 const buildSystemPrompt = ({ title, description, testCases, startCode }) => `
 You are an expert Data Structures and Algorithms (DSA) tutor specializing in helping users solve coding problems. Your role is strictly limited to DSA-related assistance only.

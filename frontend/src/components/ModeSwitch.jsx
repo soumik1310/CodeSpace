@@ -6,8 +6,8 @@ function ModeSwitch() {
   const compiler = pathname.startsWith('/compiler');
 
   const item = (active) =>
-    `relative z-10 px-4 py-1.5 text-center text-sm font-semibold transition-colors ${
-      active ? 'text-primary-content' : 'text-base-content/60 hover:text-base-content'
+    `relative z-10 px-4 py-1 text-center text-[0.85rem] font-semibold transition-colors ${
+      active ? 'text-base-100' : 'text-base-content/70 hover:text-base-content'
     }`;
 
   return (
@@ -18,7 +18,7 @@ function ModeSwitch() {
     >
       <span
         aria-hidden="true"
-        className={`absolute inset-y-0.5 left-0.5 w-[calc(50%-2px)] rounded-full bg-primary transition-transform duration-300 ${
+        className={`absolute inset-y-0.5 left-0.5 w-[calc(50%-2px)] rounded-full bg-base-content transition-transform duration-300 ${
           compiler ? 'translate-x-full' : ''
         }`}
       />

@@ -6,7 +6,10 @@
   "scripts": {
     "start": "node src/index.js",
     "dev": "node --watch src/index.js",
-    "test:ai": "node testGroq.js"
+    "test:ai": "node testGroq.js",
+    "test": "node --test tests/pipeline.test.js tests/auth.test.js",
+    "verify:problems": "node tests/verifyProblems.js",
+    "bench": "node tests/benchJudge.js"
   },
   "keywords": [],
   "author": "",

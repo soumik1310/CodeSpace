@@ -335,11 +335,11 @@ const ProblemPage = () => {
                       inherit: true,
                       rules: [],
                       colors: {
-                        'editor.background': '#fbf7ee',
-                        'editorGutter.background': '#fbf7ee',
-                        'editor.lineHighlightBackground': '#ffcb2b26',
-                        'editorLineNumber.foreground': '#a79d82',
-                        'editorLineNumber.activeForeground': '#1c1a14',
+                        'editor.background': '#ffffff',
+                        'editorGutter.background': '#ffffff',
+                        'editor.lineHighlightBackground': '#0a3cff14',
+                        'editorLineNumber.foreground': '#9aa3b5',
+                        'editorLineNumber.activeForeground': '#0d0f14',
                       },
                     });
                     monaco.editor.defineTheme('codespace-dark', {
@@ -347,11 +347,11 @@ const ProblemPage = () => {
                       inherit: true,
                       rules: [],
                       colors: {
-                        'editor.background': '#12100b',
-                        'editorGutter.background': '#12100b',
-                        'editor.lineHighlightBackground': '#ffcb2b14',
-                        'editorLineNumber.foreground': '#6b6450',
-                        'editorLineNumber.activeForeground': '#f6f0e0',
+                        'editor.background': '#090b0f',
+                        'editorGutter.background': '#090b0f',
+                        'editor.lineHighlightBackground': '#4d6bff1f',
+                        'editorLineNumber.foreground': '#5d6577',
+                        'editorLineNumber.activeForeground': '#eef1f8',
                       },
                     });
                   }}
