@@ -2,6 +2,8 @@
 
 **Code. Compile. Solve.**
 
+**Live demo: [code-space-snowy.vercel.app](https://code-space-snowy.vercel.app/)**
+
 A full-stack coding practice platform. Browse curated DSA problems, write and run code in the browser, submit against hidden test cases, track what you've solved, and ask an AI for hints when you're stuck. There's also a standalone compiler mode for running code with no problem attached.
 
 ---
@@ -164,7 +166,7 @@ npm install
 npm run dev
 ```
 
-The app runs at `http://localhost:5173` and talks to the backend at `http://localhost:3000`. To point it at a deployed backend, create `frontend/.env` with:
+The app runs at `http://localhost:5173` and talks to the backend at `http://localhost:3000`. The live site is deployed on Vercel. To point the frontend at a deployed backend, create `frontend/.env` with:
 
 ```
 VITE_API_URL=https://your-backend-url
