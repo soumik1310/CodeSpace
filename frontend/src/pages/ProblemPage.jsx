@@ -6,6 +6,7 @@ import axiosClient from "../utils/axiosClient"
 import SubmissionHistory from "../components/SubmissionHistory"
 import ChatAi from '../components/ChatAi';
 import Editorial from '../components/Editorial';
+import useTheme from '../hooks/useTheme';
 
 const langMap = {
         cpp: 'C++',
@@ -24,6 +25,7 @@ const ProblemPage = () => {
   const [activeLeftTab, setActiveLeftTab] = useState('description');
   const [activeRightTab, setActiveRightTab] = useState('code');
   const editorRef = useRef(null);
+  const { isDark } = useTheme();
   let {problemId}  = useParams();
 
   
@@ -130,10 +132,10 @@ const ProblemPage = () => {
 
   const getDifficultyColor = (difficulty) => {
     switch (difficulty) {
-      case 'easy': return 'text-green-500';
-      case 'medium': return 'text-yellow-500';
-      case 'hard': return 'text-red-500';
-      default: return 'text-gray-500';
+      case 'easy': return 'text-success';
+      case 'medium': return 'text-warning';
+      case 'hard': return 'text-error';
+      default: return 'text-base-content/50';
     }
   };
 
@@ -193,7 +195,7 @@ const ProblemPage = () => {
               {activeLeftTab === 'description' && (
                 <div>
                   <div className="flex items-center gap-4 mb-6">
-                    <h1 className="text-2xl font-bold">{problem.title}</h1>
+                    <h1 className="text-xl font-semibold">{problem.title}</h1>
                     <div className={`badge badge-outline ${getDifficultyColor(problem.difficulty)}`}>
                       {problem.difficulty.charAt(0).toUpperCase() + problem.difficulty.slice(1)}
                     </div>
@@ -248,7 +250,7 @@ const ProblemPage = () => {
                           </pre>
                         </div>
                       </div>
-                    )) || <p className="text-gray-500">Solutions will be available after you solve the problem.</p>}
+                    )) || <p className="text-base-content/50">Solutions will be available after you solve the problem.</p>}
                   </div>
                 </div>
               )}
@@ -256,7 +258,7 @@ const ProblemPage = () => {
               {activeLeftTab === 'submissions' && (
                 <div>
                   <h2 className="text-xl font-bold mb-4">My Submissions</h2>
-                  <div className="text-gray-500">
+                  <div className="text-base-content/50">
                     <SubmissionHistory problemId={problemId} />
                   </div>
                 </div>
@@ -326,18 +328,30 @@ const ProblemPage = () => {
                   value={code}
                   onChange={handleEditorChange}
                   onMount={handleEditorDidMount}
-                  theme="codespace-black"
+                  theme={isDark ? 'codespace-dark' : 'codespace-light'}
                   beforeMount={(monaco) => {
-                    monaco.editor.defineTheme('codespace-black', {
+                    monaco.editor.defineTheme('codespace-light', {
+                      base: 'vs',
+                      inherit: true,
+                      rules: [],
+                      colors: {
+                        'editor.background': '#ffffff',
+                        'editorGutter.background': '#ffffff',
+                        'editor.lineHighlightBackground': '#0a3cff14',
+                        'editorLineNumber.foreground': '#9aa3b5',
+                        'editorLineNumber.activeForeground': '#0d0f14',
+                      },
+                    });
+                    monaco.editor.defineTheme('codespace-dark', {
                       base: 'vs-dark',
                       inherit: true,
                       rules: [],
                       colors: {
-                        'editor.background': '#000000',
-                        'editorGutter.background': '#000000',
-                        'editor.lineHighlightBackground': '#ffffff0d',
-                        'editorLineNumber.foreground': '#52525b',
-                        'editorLineNumber.activeForeground': '#fafafa',
+                        'editor.background': '#090b0f',
+                        'editorGutter.background': '#090b0f',
+                        'editor.lineHighlightBackground': '#4d6bff1f',
+                        'editorLineNumber.foreground': '#5d6577',
+                        'editorLineNumber.activeForeground': '#eef1f8',
                       },
                     });
                   }}
@@ -413,7 +427,7 @@ const ProblemPage = () => {
                                 <div><strong>Input:</strong> {tc.stdin}</div>
                                 <div><strong>Expected:</strong> {tc.expected_output}</div>
                                 <div><strong>Output:</strong> {tc.stdout}</div>
-                                <div className={'text-green-600'}>
+                                <div className={'text-success'}>
                                   {'✓ Passed'}
                                 </div>
                               </div>
@@ -432,7 +446,7 @@ const ProblemPage = () => {
                                 <div><strong>Input:</strong> {tc.stdin}</div>
                                 <div><strong>Expected:</strong> {tc.expected_output}</div>
                                 <div><strong>Output:</strong> {tc.stdout}</div>
-                                <div className={tc.status_id==3 ? 'text-green-600' : 'text-red-600'}>
+                                <div className={tc.status_id==3 ? 'text-success' : 'text-error'}>
                                   {tc.status_id==3 ? '✓ Passed' : '✗ Failed'}
                                 </div>
                               </div>
@@ -444,7 +458,7 @@ const ProblemPage = () => {
                   </div>
                 </div>
               ) : (
-                <div className="text-gray-500">
+                <div className="text-base-content/50">
                   Click "Run" to test your code with the example test cases.
                 </div>
               )}
@@ -477,7 +491,7 @@ const ProblemPage = () => {
                   </div>
                 </div>
               ) : (
-                <div className="text-gray-500">
+                <div className="text-base-content/50">
                   Click "Submit" to submit your solution for evaluation.
                 </div>
               )}

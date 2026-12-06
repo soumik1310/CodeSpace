@@ -2,7 +2,8 @@ import { useForm } from 'react-hook-form';
 import { zodResolver } from '@hookform/resolvers/zod';
 import { z } from 'zod';
 import { useDispatch, useSelector } from 'react-redux';
-import { useNavigate, NavLink } from 'react-router';
+import { useNavigate, useLocation, NavLink } from 'react-router';
+import { getSafeRedirect } from '../utils/redirect';
 import { loginUser } from "../authSlice";
 import { useEffect, useState } from 'react';
 import { Eye, EyeOff } from 'lucide-react';
@@ -10,14 +11,15 @@ import AuthLayout from '../components/AuthLayout';
 
 const loginSchema = z.object({
   emailId: z.string().email("Invalid Email"),
-  password: z.string().min(8, "Password is too weak")
+  password: z.string().min(1, "Password is required")
 });
 
 function Login() {
   const [showPassword, setShowPassword] = useState(false);
   const dispatch = useDispatch();
   const navigate = useNavigate();
-  const { isAuthenticated, loading } = useSelector((state) => state.auth);
+  const location = useLocation();
+  const { isAuthenticated, loading, error } = useSelector((state) => state.auth);
   const {
     register,
     handleSubmit,
@@ -26,9 +28,9 @@ function Login() {
 
   useEffect(() => {
     if (isAuthenticated) {
-      navigate('/');
+      navigate(getSafeRedirect(location.search));
     }
-  }, [isAuthenticated, navigate]);
+  }, [isAuthenticated, navigate, location.search]);
 
   const onSubmit = (data) => {
     dispatch(loginUser(data));
@@ -41,7 +43,7 @@ function Login() {
       footer={
         <>
           Don't have an account?{' '}
-          <NavLink to="/signup" className="auth-link">Sign up</NavLink>
+          <NavLink to={`/signup${location.search}`} className="auth-link">Sign up</NavLink>
         </>
       }
     >
@@ -87,6 +89,8 @@ function Login() {
             <p className="auth-error">{errors.password.message}</p>
           )}
         </div>
+
+        {error && <p className="auth-error text-center">{error}</p>}
 
         <div className="pt-3">
           <button type="submit" className="auth-btn" disabled={loading}>

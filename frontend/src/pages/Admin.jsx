@@ -49,10 +49,10 @@ function Admin() {
       <div className="container mx-auto px-4 py-8">
         {/* Header */}
         <div className="text-center mb-12">
-          <h1 className="text-4xl font-bold text-base-content mb-4">
+          <h1 className="text-xl font-semibold text-base-content mb-3">
             Admin Panel
           </h1>
-          <p className="text-base-content/70 text-lg">
+          <p className="text-base-content/70 text-sm">
             Manage coding problems on your platform
           </p>
         </div>
@@ -64,16 +64,16 @@ function Admin() {
             return (
               <div
                 key={option.id}
-                className="card transition-colors duration-200 hover:border-white/30"
+                className="card transition-colors duration-200 hover:border-primary/50"
               >
                 <div className="card-body items-center text-center p-8">
                   {/* Icon */}
-                  <div className="rounded-full border border-white/10 bg-white/5 p-4 mb-4">
+                  <div className="rounded-full border border-base-300 bg-primary/10 p-4 mb-4">
                     <IconComponent size={32} className="text-base-content" />
                   </div>
                   
                   {/* Title */}
-                  <h2 className="card-title text-xl mb-2">
+                  <h2 className="card-title text-base mb-2">
                     {option.title}
                   </h2>
                   

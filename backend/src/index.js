@@ -9,6 +9,7 @@ const problemRouter = require("./routes/problemCreator");
 const submitRouter = require("./routes/submit")
 const aiRouter = require("./routes/aiChatting")
 const videoRouter = require("./routes/videoCreator");
+const compilerRouter = require("./routes/compiler");
 const cors = require('cors')
 
 // Needed on Render (runs behind a proxy) so secure cookies work
@@ -30,6 +31,7 @@ app.use('/problem', problemRouter);
 app.use('/submission', submitRouter);
 app.use('/ai', aiRouter);
 app.use("/video", videoRouter);
+app.use("/compiler", compilerRouter);
 
 const PORT = process.env.PORT || 3000;
 

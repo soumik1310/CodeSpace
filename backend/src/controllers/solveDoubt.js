@@ -1,15 +1,25 @@
-const { GoogleGenAI } = require("@google/genai");
+const axios = require("axios");
 
-const solveDoubt = async (req, res) => {
-  try {
-    const { messages, title, description, testCases, startCode } = req.body;
-    const ai = new GoogleGenAI({ apiKey: process.env.GEMINI_KEY });
+const GROQ_URL = "https://api.groq.com/openai/v1/chat/completions";
+const MODEL = process.env.GROQ_MODEL || "llama-3.3-70b-versatile";
+const MAX_HISTORY = 20; // keep requests small and cheap
 
-    const response = await ai.models.generateContent({
-      model: "gemini-3.8-flash",
-      contents: messages,
-      config: {
-        systemInstruction: `
+// The frontend stores chat as { role: 'user' | 'model', parts: [{ text }] }.
+// Groq (OpenAI-compatible) wants { role: 'user' | 'assistant', content }.
+const toGroqMessages = (messages) => {
+  const result = [];
+
+  for (const m of messages.slice(-MAX_HISTORY)) {
+    result.push({
+      role: m.role === "model" ? "assistant" : "user",
+      content: m.parts[0].text,
+    });
+  }
+
+  return result;
+};
+
+const buildSystemPrompt = ({ title, description, testCases, startCode }) => `
 You are an expert Data Structures and Algorithms (DSA) tutor specializing in helping users solve coding problems. Your role is strictly limited to DSA-related assistance only.
 
 ## CURRENT PROBLEM CONTEXT:
@@ -76,18 +86,47 @@ You are an expert Data Structures and Algorithms (DSA) tutor specializing in hel
 - Promote best coding practices
 
 Remember: Your goal is to help users learn and understand DSA concepts through the lens of the current problem, not just to provide quick answers.
-`,
+`;
+
+const solveDoubt = async (req, res) => {
+  try {
+    const { messages, title, description, testCases, startCode } = req.body;
+
+    if (!process.env.GROQ_KEY) {
+      console.error("GROQ_KEY is not set");
+      return res.status(500).json({ message: "AI service is not configured" });
+    }
+    if (!Array.isArray(messages) || messages.length === 0) {
+      return res.status(400).json({ message: "messages are required" });
+    }
+
+    const response = await axios.post(
+      GROQ_URL,
+      {
+        model: MODEL,
+        messages: [
+          { role: "system", content: buildSystemPrompt({ title, description, testCases, startCode }) },
+          ...toGroqMessages(messages),
+        ],
+        temperature: 0.4,
+        max_tokens: 1500,
       },
-    });
+      {
+        headers: { Authorization: `Bearer ${process.env.GROQ_KEY}` },
+        timeout: 30000,
+      }
+    );
 
     res.status(200).json({
-      message: response.text,
+      message: response.data.choices?.[0]?.message?.content || "",
     });
   } catch (err) {
-    console.error("Gemini error:", err);
-    res.status(500).json({
-      message: "Internal server error",
-    });
+    const status = err.response?.status;
+    console.error("Groq error:", err.response?.data || err.message);
+    if (status === 429) {
+      return res.status(429).json({ message: "AI is busy right now, try again in a moment." });
+    }
+    res.status(500).json({ message: "Internal server error" });
   }
 };
 

@@ -62,7 +62,7 @@ const AdminVideo = () => {
   return (
     <div className="container mx-auto p-4">
       <div className="flex justify-between items-center mb-6">
-        <h1 className="text-3xl font-bold">Video Upload and Delete</h1>
+        <h1 className="text-xl font-semibold">Video Upload and Delete</h1>
       </div>
 
       <div className="overflow-x-auto">
@@ -101,7 +101,7 @@ const AdminVideo = () => {
                   <div className="flex space-x-1">
                      <NavLink 
                         to={`/admin/upload/${problem._id}`}
-                        className={`btn bg-blue-600`}
+                        className={`btn btn-primary`}
                         >
                         Upload
                     </NavLink>
