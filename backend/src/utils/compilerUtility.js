@@ -39,7 +39,9 @@ const LANGUAGES = [
 const findLanguage = (key) =>
     LANGUAGES.find((l) => l.key === String(key || '').toLowerCase());
 
-// Same Judge0 configuration rules as problemUtility.js
+// JUDGE0_URL  -> any Judge0 server, e.g. https://ce.judge0.com (free public, no key)
+//                or http://localhost:2358 (self-hosted).
+// Not set     -> falls back to RapidAPI, which needs JUDGE0_KEY.
 const baseUrl = () => (process.env.JUDGE0_URL || 'https://judge0-ce.p.rapidapi.com').replace(/\/+$/, '');
 
 const buildHeaders = () => {
@@ -53,50 +55,38 @@ const buildHeaders = () => {
     return headers;
 };
 
-const toB64 = (text) => Buffer.from(text || '', 'utf8').toString('base64');
-const fromB64 = (text) => (text ? Buffer.from(text, 'base64').toString('utf8') : '');
-
-const MAX_OUTPUT = 50000; // characters kept per output stream
-const clip = (text) =>
-    text.length > MAX_OUTPUT ? text.slice(0, MAX_OUTPUT) + '\n...output truncated...' : text;
-
-const waiting = (ms) => new Promise((resolve) => setTimeout(resolve, ms));
+const waiting = (timer) => new Promise((resolve) => setTimeout(resolve, timer));
 
 // Runs ONE program (no test cases) and returns a clean result object.
 const runOnJudge0 = async ({ languageId, code, stdin }) => {
     let token;
     try {
-        const created = await axios.post(
-            `${baseUrl()}/submissions`,
-            {
-                language_id: languageId,
-                source_code: toB64(code),
-                stdin: toB64(stdin)
-            },
-            {
-                params: { base64_encoded: 'true', wait: 'false' },
-                headers: buildHeaders(),
-                timeout: 15000
-            }
-        );
-        token = created.data.token;
+        const response = await axios.request({
+            method: 'POST',
+            url: `${baseUrl()}/submissions`,
+            params: { base64_encoded: 'false' },
+            headers: buildHeaders(),
+            data: { language_id: languageId, source_code: code, stdin }
+        });
+        token = response.data.token;
     } catch (error) {
-        console.error('Compiler submit failed:', error.response?.status, error.response?.data || error.message);
+        console.error('Judge0 submit failed:', error.response?.status, error.response?.data || error.message);
         throw new Error('Code runner is unavailable right now');
     }
 
-    for (let attempt = 0; attempt < 25; attempt++) {
-        await waiting(attempt === 0 ? 600 : 1000);
-        try {
-            const response = await axios.get(`${baseUrl()}/submissions/${token}`, {
-                params: {
-                    base64_encoded: 'true',
-                    fields: 'status,stdout,stderr,compile_output,message,time,memory'
-                },
-                headers: buildHeaders(),
-                timeout: 15000
-            });
+    const options = {
+        method: 'GET',
+        url: `${baseUrl()}/submissions/${token}`,
+        params: {
+            base64_encoded: 'false',
+            fields: '*'
+        },
+        headers: buildHeaders()
+    };
 
+    for (let attempt = 0; attempt < 30; attempt++) {
+        try {
+            const response = await axios.request(options);
             const data = response.data;
             // status ids 1 (In Queue) and 2 (Processing) mean "still running"
             if (data.status && data.status.id > 2) {
@@ -104,17 +94,18 @@ const runOnJudge0 = async ({ languageId, code, stdin }) => {
                     ok: data.status.id === 3,
                     statusId: data.status.id,
                     status: data.status.description,
-                    stdout: clip(fromB64(data.stdout)),
-                    stderr: clip(fromB64(data.stderr)),
-                    compileOutput: clip(fromB64(data.compile_output)),
-                    message: clip(fromB64(data.message)),
+                    stdout: data.stdout || '',
+                    stderr: data.stderr || '',
+                    compileOutput: data.compile_output || '',
+                    message: data.message || '',
                     time: data.time,        // seconds, as a string
                     memory: data.memory     // kilobytes
                 };
             }
         } catch (error) {
-            console.error('Compiler poll failed:', error.response?.status, error.response?.data || error.message);
+            console.error('Judge0 poll failed:', error.response?.status, error.response?.data || error.message);
         }
+        await waiting(1000);
     }
     throw new Error('Code runner timed out');
 };
