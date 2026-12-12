@@ -1,118 +1,164 @@
-# CodeSpace — Online Judge Platform
+# CodeSpace
 
-A full-stack coding platform where users can browse DSA problems, write and run code directly in the browser, submit solutions against hidden test cases, track solved problems, ask an AI for help when stuck, and watch video solutions.
+**Code. Compile. Solve.**
 
-🚧 **Status:** Work in progress
+**Live demo: [code-space-snowy.vercel.app](https://code-space-snowy.vercel.app/)**
+
+A full-stack coding practice platform. Browse curated DSA problems, write and run code in the browser, submit against hidden test cases, track what you've solved, and ask an AI for hints when you're stuck. There's also a standalone compiler mode for running code with no problem attached.
 
 ---
 
 ## Features
 
-- **Authentication** — Signup/login with JWT (stored in HTTP-only cookies) and bcrypt password hashing
-- **Problem Management** — Create, update, delete, and list coding problems (admin-only creation), each with visible + hidden test cases, starter code, and reference solutions in multiple languages
-- **Code Execution** — Run code against visible test cases or submit against hidden test cases, powered by Judge0 via RapidAPI
-- **Submission Tracking** — Every submission is stored with verdict, runtime, memory usage, and test cases passed; solved problems are tracked per user
-- **AI Doubt Assistant** — Chat with an LLM served by Groq for hints and help on a specific problem, without giving away the full solution
-- **Collaborative Editing** — Click **Invite** on a problem to get a link; anyone who is logged in and opens it edits the same code live, sees each other's cursors, and sees shared Run/Submit results. Rooms are stored in MongoDB for 7 days
-- **Video Solutions** — Upload/stream video walkthroughs of problems via Cloudinary
-- **Redis** — Used for token blacklisting on logout
+- **Practice mode** — a searchable, filterable, paginated problem list (10 per page) with topic, difficulty and solved/unsolved filters, plus a live "x / y solved" counter
+- **Compiler mode** — run code in multiple languages with custom input, no problem needed
+- **In-browser editor** — Monaco editor with run and submit against visible and hidden test cases
+- **Submission tracking** — every submission is stored with its verdict, runtime, memory and test cases passed, and solved problems are tracked per user
+- **AI doubt assistant** — chat about the problem you have open and get hints without the full solution (powered by Groq)
+- **Video solutions** — admins upload video editorials through Cloudinary
+- **Authentication** — signup/login with JWT in HTTP-only cookies and bcrypt password hashing; Redis blacklists tokens on logout
+- **Admin tools** — create, update and delete problems, and upload or delete video solutions
+- **Light and dark theme** — one-click toggle that follows your OS setting by default
+- **Animated landing page** — a dotted 3D globe that assembles itself on load, drifts and rotates, and scatters away from your cursor
 
 ---
 
-## Tech Stack
+## Tech stack
 
-### Backend
-- Node.js + Express 5
-- MongoDB + Mongoose
-- Redis
-- JWT (jsonwebtoken) + bcrypt for auth
-- Judge0 (via RapidAPI) for code execution
-- Groq (OpenAI-compatible API, default model `llama-3.3-70b-versatile`) for AI chat
-- Socket.IO + Yjs for real-time collaborative editing
-- Cloudinary for video storage
-
-### Frontend
+**Frontend**
 - React 19 + Vite
 - Redux Toolkit + React Redux
 - React Router
-- Tailwind CSS + DaisyUI
-- Monaco Editor (`@monaco-editor/react`) for the in-browser code editor
-- Yjs + y-monaco + socket.io-client for live collaboration
-- React Hook Form + Zod for form handling/validation
+- Tailwind CSS 4 + daisyUI
+- Monaco Editor (`@monaco-editor/react`)
+- React Hook Form + Zod
+- HTML canvas for the globe animation
+
+**Backend**
+- Node.js + Express 5
+- MongoDB + Mongoose
+- Redis
+- JWT + bcrypt
+- Judge0 for code execution
+- Groq (OpenAI-compatible API) for AI chat
+- Cloudinary for video storage
 
 ---
 
-## Project Structure
+## Project structure
 
 ```
 .
 ├── backend/
+│   ├── scripts/          # seed.js, problem sets, compiler test
 │   └── src/
-│       ├── config/       # DB (MongoDB) and Redis connection setup
-│       ├── controllers/  # Route handler logic (auth, problems, submissions, AI, video)
-│       ├── middleware/   # JWT auth middleware, admin checks
-│       ├── models/       # Mongoose schemas (User, Problem, Submission)
-│       ├── routes/       # Express route definitions
-│       ├── utils/        # Judge0 helper functions
-│       └── index.js      # App entry point
+│       ├── config/       # MongoDB and Redis setup
+│       ├── controllers/  # auth, problems, submissions, compiler, AI, video
+│       ├── middleware/   # JWT auth and admin checks
+│       ├── models/       # Mongoose schemas
+│       ├── routes/       # Express routes
+│       ├── utils/        # Judge0 helpers, validators
+│       └── index.js      # entry point
 └── frontend/
-    └── src/              # React application
+    └── src/
+        ├── components/   # Globe, ModeSwitch, ThemeToggle, admin panels, chat...
+        ├── hooks/        # useTheme and others
+        ├── pages/        # Landing (login / sign up), Homepage, ProblemPage, Compiler, Admin
+        ├── store/        # Redux store
+        ├── index.css     # theme tokens (light and dark)
+        └── landing.css   # login page styles
 ```
 
 ---
 
-## API Overview
+## API overview
 
-| Base Route     | Purpose                                     |
-|-----------------|----------------------------------------------|
-| `/user`        | Signup, login, logout, profile              |
-| `/problem`     | Create, update, delete, fetch problems      |
-| `/submission`  | Run code, submit code                       |
-| `/ai`          | AI-powered doubt solving chat               |
-| `/video`       | Upload/fetch video solutions                |
+| Base route    | Purpose                                              |
+| ------------- | ---------------------------------------------------- |
+| `/user`       | Register, login, logout, session check, admin signup |
+| `/problem`    | Create, update, delete, list, fetch, solved list     |
+| `/submission` | Run and submit code against a problem's test cases   |
+| `/compiler`   | List languages and run code (compiler mode)          |
+| `/ai`         | AI doubt-solving chat                                |
+| `/video`      | Upload signature, save and delete video solutions    |
 
 ---
 
-## Getting Started
+## Getting started
 
 ### Prerequisites
 
-- Node.js
-- MongoDB instance (local or Atlas)
-- Redis instance
-- API keys for:
-  - Judge0 (RapidAPI)
-  - Google Gemini
-  - Cloudinary
+- Node.js 18+
+- A MongoDB instance (local or Atlas)
+- A Redis instance
+- A [Groq API key](https://console.groq.com/keys) for the AI chat
+- A Cloudinary account for video uploads
+- Judge0: the public `https://ce.judge0.com` works for testing, or use your own or a RapidAPI key
 
-### Backend Setup
+### Backend
 
 ```bash
 cd backend
 npm install
+cp .env.example .env     # on Windows: copy .env.example .env
 ```
 
-Create a `.env` file in `backend/` with:
+Fill in `backend/.env`:
 
-```env
+```
 PORT=3000
+FRONTEND_URL=http://localhost:5173
+
 DB_CONNECT_STRING=
 JWT_KEY=
+
+REDIS_HOST=
+REDIS_PORT=
 REDIS_PASS=
-JUDGE0_KEY=
-GEMINI_KEY=
+
+GROQ_KEY=
+GROQ_MODEL=llama-3.3-70b-versatile
+
 CLOUDINARY_CLOUD_NAME=
 CLOUDINARY_API_KEY=
 CLOUDINARY_API_SECRET=
+
+JUDGE0_KEY=
+JUDGE0_URL=https://ce.judge0.com
 ```
 
-Run the server:
+Start the server:
 
 ```bash
-node src/index.js
+npm run dev      # auto-restarts on changes
+# or
+npm start
 ```
 
-### Frontend Setup
+### Add problems
+
+Load the starter problem set into your database:
+
+```bash
+node scripts/seed.js
+```
+
+To make an account an admin while seeding:
+
+```bash
+node scripts/seed.js --email you@example.com --make-admin
+```
+
+Re-running is safe: problems are matched by title and updated, not duplicated.
+
+Other helper scripts:
+
+```bash
+node scripts/testCompiler.js     # check that your Judge0 setup can run code
+npm run test:ai                  # check that your Groq key works
+```
+
+### Frontend
 
 ```bash
 cd frontend
@@ -120,20 +166,21 @@ npm install
 npm run dev
 ```
 
-The frontend runs on `http://localhost:5173` by default and is configured to talk to the backend at `http://localhost:3000` (CORS-enabled with credentials for the auth cookie).
+The app runs at `http://localhost:5173` and talks to the backend at `http://localhost:3000`. The live site is deployed on Vercel. To point the frontend at a deployed backend, create `frontend/.env` with:
+
+```
+VITE_API_URL=https://your-backend-url
+```
+
+---
+
+## Notes
+
+- Never commit your `.env` file. Only `.env.example` belongs in the repo.
+- Code execution depends on the Judge0 service. If a run fails with "Code runner is unavailable", the service is temporarily down or rate-limited; wait a minute and retry.
 
 ---
 
 ## License
 
 ISC
-
-
----
-
-## Environment variables (backend/.env)
-
-See `backend/.env.example`. New: `GROQ_KEY` (and optional `GROQ_MODEL`), plus `FRONTEND_URL` for CORS/WebSocket origins in production.
-`GEMINI_KEY` is no longer used.
-
-After pulling these changes run `npm install` in both `backend/` and `frontend/`.
